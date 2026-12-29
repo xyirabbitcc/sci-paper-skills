@@ -1,6 +1,6 @@
 # SCI Paper Skills · SCI 论文写作与投稿前自查
 
-[English](README.en.md) · [32 条科研提示词](prompts/) · [下载工具包](https://github.com/xyirabbitcc/sci-paper-skills/archive/refs/heads/main.zip) · [MIT](LICENSE)
+**[在线搜索与复制 32 条提示词](https://xyirabbitcc.github.io/sci-paper-skills/)** · [English](README.en.md) · [Markdown 版](prompts/) · [下载工具包](https://github.com/xyirabbitcc/sci-paper-skills/archive/refs/heads/main.zip) · [MIT](LICENSE)
 
 **投稿前，先找出论文里最容易被审稿人追问的那句话。**
 
@@ -12,12 +12,12 @@ Two Codex skills and 32 Chinese prompts for academic writing, mock peer review a
 
 | 我想知道 | 打开提示词 |
 |---|---|
-| 最接近的论文已经解决了我的问题吗？ | [R03 核查创新性](prompts/01-research.md#r03-优先寻找能推翻创新性的文献) |
-| 引用的原文真的支持这句话吗？ | [A02 逐句核验引用](prompts/02-review.md#a02-逐句核验引用的支持力度) |
-| 摘要里的结论比实验或定理更强吗？ | [A03 对照全文主张](prompts/02-review.md#a03-核查主张在各章有没有变强) |
-| 定理有没有满足全部假设的反例？ | [R06 检验反例](prompts/01-research.md#r06-寻找满足原假设的最小反例) |
-| 压缩摘要时怎样保留关键假设和数值？ | [W01 精简英文摘要](prompts/03-writing.md#w01-重写摘要并做信息守恒检查) |
-| 公式、图表和交叉引用还存在哪些问题？ | [S02 检查 LaTeX 与排版](prompts/04-submission.md#s02-latex公式与渲染终检) |
+| 最接近的论文已经解决了我的问题吗？ | [R03 核查创新性](https://xyirabbitcc.github.io/sci-paper-skills/#R03) |
+| 引用的原文真的支持这句话吗？ | [A02 逐句核验引用](https://xyirabbitcc.github.io/sci-paper-skills/#A02) |
+| 摘要里的结论比实验或定理更强吗？ | [A03 对照全文主张](https://xyirabbitcc.github.io/sci-paper-skills/#A03) |
+| 定理有没有满足全部假设的反例？ | [R06 检验反例](https://xyirabbitcc.github.io/sci-paper-skills/#R06) |
+| 压缩摘要时怎样保留关键假设和数值？ | [W01 精简英文摘要](https://xyirabbitcc.github.io/sci-paper-skills/#W01) |
+| 公式、图表和交叉引用还存在哪些问题？ | [S02 检查 LaTeX 与排版](https://xyirabbitcc.github.io/sci-paper-skills/#S02) |
 
 > **模拟审稿示例**　总能耗从 102 降到 101 kWh，参考最优值为 100 kWh，能写“节能 50%”吗？
 >
@@ -25,11 +25,11 @@ Two Codex skills and 32 Chinese prompts for academic writing, mock peer review a
 
 ## 三种用法
 
-**直接复制。** 打开上表中的提示词，复制代码块并替换【括号内的材料】。无需安装，适合网页对话。若模型无法读取附件或检索文献，要求它列出尚未核实的项目。
+**在线使用。** 点击上表中的任务，或打开[在线手册](https://xyirabbitcc.github.io/sci-paper-skills/)按关键词搜索。点击“复制全文”，粘贴到对话中，替换【括号内的材料】。无需安装，适合网页对话。若模型无法读取附件或检索文献，要求它列出尚未核实的项目。
 
 [选题与证据 R01–R08](prompts/01-research.md) · [模拟审稿 A01–A08](prompts/02-review.md) · [写作与呈现 W01–W08](prompts/03-writing.md) · [投稿与复核 S01–S08](prompts/04-submission.md)
 
-**离线查找。** 下载 [index.html](index.html) 后用浏览器打开，可按编号或关键词查找和复制。页面独立运行，不读取论文，不向服务器发送内容。将提示词贴入其它服务后，请遵守相应的保密和数据使用约定。
+**离线查找。** 解压工具包后，用浏览器打开根目录的 [index.html](index.html)，可按编号或关键词查找和复制。页面独立运行，不读取论文，不向服务器发送内容。将提示词贴入其它服务后，请遵守相应的保密和数据使用约定。
 
 **安装 Skill。** 下载仓库 ZIP 并解压，进入仓库根目录。Python 3.9 及以上版本即可，无第三方依赖。
 
