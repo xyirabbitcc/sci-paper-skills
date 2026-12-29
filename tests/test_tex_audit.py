@@ -51,10 +51,10 @@ class TexAuditTest(unittest.TestCase):
 \input{obsolete}
 """)
         self.write("part/intro.tex", r"\label{tab:A}\include{part/proof.tex}")
-        self.write("part/proof.tex", r"\label{eq:B}\includegraphics[width=\linewidth]{曲线}")
+        self.write("part/proof.tex", r"\label{eq:B}\includegraphics[width=\linewidth]{response–curve}")
         self.write("refs.bib", "@article{one,\n title={One}\n}\n")
         self.write("other.bib", "@book(\n two,\n title={Two})\n")
-        self.write("fig/曲线.pdf", "")
+        self.write("fig/response–curve.pdf", "")
         self.write("obsolete.tex", r"\label{tab:A}\ref{stale}")
         report = self.audit()
         self.assertEqual(report["files"], ["main.tex", "other.bib", "part/intro.tex",

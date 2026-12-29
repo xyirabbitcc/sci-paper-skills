@@ -1,29 +1,29 @@
-# 理论与控制论文的表达
+# Presenting theory and control research
 
-下列是可选编辑判断。优先尊重目标刊物的现行规则与作者明确采用的样式。
+These are editorial options. Follow the target journal's current rules and respect the author's chosen style.
 
-## 各段承担一个问题
+## Give each section a clear purpose
 
-| 阅读位置 | 读者应得到的答案 | 易出现的冗余 |
+| Section | What the reader should learn | Common distraction |
 |---|---|---|
-| 动机 | 什么系统、什么约束、哪个决策会做错，后果是什么 | 只有宏观背景，或在介绍问题前堆公式 |
-| 相关工作和贡献 | 最接近结果支持到哪一步，新结论使什么判断成为可能 | 把通用工具、定义或文章结构包装成贡献 |
-| 问题与记号 | 给定量、决策时序、目标、可行性和比较基准 | 题目提前写出整套解法，记号段重复定义 |
-| 主结果 | 条件下可直接使用的结论及其机制 | 定理前后都完整复述公式 |
-| 系统应用 | 从动力学或数据生成过程得到的约束，如何验证假设 | 用专为算例选择的附加条件代替一般结果 |
-| 实验 | 该规律会改变哪项选择，收益多大，何时失效 | 从头重推前节结果、只报拟合阶数或巨大倍率 |
-| 结论 | 回答开头的决策问题，保留改变解释的条件 | 按章节重列所有细节 |
+| Motivation | Which system and constraint matter, what decision could go wrong, and what would follow? | Broad background or a sequence of formulas before the problem is clear |
+| Related work and contributions | How far do the nearest results reach, and what new decision can the reader now make? | Presenting standard tools, definitions, or the paper's outline as contributions |
+| Problem and notation | What is given, when are decisions made, and what are the objective, feasibility conditions, and baseline? | Giving the full solution in the problem statement or repeating definitions |
+| Main results | Under which conditions can readers use the result, and why does it hold? | Repeating the same formula in full before and after the theorem |
+| System applications | How do the dynamics or data-generating process produce the constraints, and how can readers check the assumptions? | Replacing a general result with conditions tailored to one example |
+| Experiments | Which decision changes, by how much, and when does the rule fail? | Repeating earlier derivations or reporting only fitted orders or large ratios |
+| Conclusion | What is the answer to the opening decision problem, and which conditions affect its interpretation? | Retelling the paper section by section |
 
-## 处理主次
+## Keep the main results prominent
 
-让主定理承担主要结果。引理按依赖关系紧邻使用处。可用两行完成的直接代入可以融入建模。推论应给出独立后果，备注应帮助读者使用结果。没有全行业通用的定理数量、分项数或章节数量。
+Put central findings in the main theorems. Place lemmas close to the results that use them, in dependency order. Fold short substitutions into the modeling discussion. Reserve corollaries for independent consequences and remarks for guidance on using a result. There is no universal quota for theorems, numbered parts, or sections.
 
-定理有分项时，优先按同一顺序在完整证明中定位。只在确有长链依赖时保留证明内小标题。把关键桥梁不等式写出来。假设验证、反例或算法细节移出前，确认没有留下悬空符号、未证明结论或无法复现的计算。
+For a theorem with several parts, use a single proof in the same order where practical. Keep internal headings only for long chains of reasoning. Display the key inequality that connects successive conclusions. Before moving assumption checks, counterexamples, or algorithmic details elsewhere, check that every symbol remains defined, every result supported, and every computation reproducible.
 
-保留会改变适用范围的条件。删除只预先辩解或重复上一式的文字。需要限定时写成肯定的条件句。区分运行策略与可行策略、跟踪误差与能耗、局部灵敏度与有限参数变化的收益。保持跨节变量含义和单位一致。
+Retain conditions that change the scope of a result. Cut sentences that merely anticipate objections or paraphrase the preceding equation. Express necessary qualifications as direct conditional statements. Distinguish the policy used in operation from a feasible policy, tracking error from energy use, and local sensitivity from the benefit of a finite parameter change. Use variables and units consistently across sections.
 
-## 编辑策略
+## Edit for precision
 
-- 摘要压缩先记下主张、假设、数值、比较对象和限定词。按同一规则统计改前改后长度。优先消除从句和重复引导语，冲突时保留科学含义。
-- 图表先写需要比较的量。图注说明对象、轴或分图、基准及误差含义。正文给机制与量级，补充材料放高精度数值、参数、复核路径。影响判读的数字不能挪走。
-- 合作者若偏好编号贡献或单段结论，可保留这些选择。不要把个人偏好说成 TAC 硬性规定。
+- Before shortening an abstract, record its claims, assumptions, numbers, comparators, and qualifications. Count the original and revised text by the same rule. Simplify clauses and remove redundant openings first. Preserve scientific meaning if it conflicts with a length target.
+- Identify the quantities readers need to compare before designing a figure or table. Captions should identify the subject, axes or panels, baseline, and meaning of uncertainty indicators. Explain mechanisms and magnitudes in the text. Put high-precision values, parameters, and verification steps in the supplement while keeping numbers essential to interpretation in the main paper.
+- Retain numbered contributions or a single-paragraph conclusion when collaborators prefer them. Describe them as editorial choices unless IEEE TAC explicitly requires them.

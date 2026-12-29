@@ -39,22 +39,21 @@ def read_group(path):
     return lines[0][2:].strip(), cards
 
 
-FIELDS = {
-    "Role": "角色", "Context": "背景", "Task": "任务", "Input": "输入",
-    "Constraints": "约束", "Execution Protocol": "执行步骤",
-    "Output Format": "输出格式", "Quality Check": "质量检查",
-}
+FIELDS = (
+    "Role", "Context", "Task", "Input", "Constraints", "Execution Protocol",
+    "Output Format", "Quality Check",
+)
 
 
 def render_body(body):
-    """Add visual labels without changing the prompt's plain text."""
+    """Style field headings without changing the prompt's plain text."""
     parts = re.split(r"^# (.+)\n", body, flags=re.M)
     if parts[0] or parts[1::2] != list(FIELDS):
         return "", escape(body)
     fields = dict(zip(parts[1::2], parts[2::2]))
     preview = f'<p class="task">{escape(fields["Task"].strip())}</p>'
     prompt = "".join(
-        f'<span class="field" data-name="{FIELDS[name]}">'
+        f'<span class="field" data-name="{name}">'
         f'<strong># {name}</strong>\n{escape(content)}</span>'
         for name, content in fields.items()
     )
@@ -75,10 +74,10 @@ def build(directory):
             preview, prompt = render_body(body)
             articles.append(
                 f'<article id="{key}"><header><h3><a href="#{key}">{key}</a> '
-                f'{escape(title)}</h3><button aria-label="复制 {key} 提示词">'
-                f'复制全文</button></header>{preview}<p class="hits" hidden></p>'
-                f'<details><summary aria-label="展开或收起 {key} 提示词">'
-                f'<span>展开提示词</span><span>收起提示词</span></summary>'
+                f'{escape(title)}</h3><button aria-label="Copy prompt {key}">'
+                f'Copy prompt</button></header>{preview}<p class="hits" hidden></p>'
+                f'<details><summary aria-label="Toggle prompt {key}">'
+                f'<span>Show prompt</span><span>Hide prompt</span></summary>'
                 f'<pre>{prompt}</pre></details></article>')
         sections.append(f'<section data-group="{i}"><h2>{escape(group)}</h2>'
                         + "\n".join(articles) + "</section>")

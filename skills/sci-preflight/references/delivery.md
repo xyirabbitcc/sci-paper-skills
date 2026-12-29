@@ -1,27 +1,27 @@
-# 投稿与修订复核
+# Submission and revision checks
 
-## 图表、公式和交付材料
+## Figures, equations, and submission files
 
-1. 核对实际 PDF 中的跨栏、字号、线宽、裁切、图例、灰度辨识、公式越界、空白和浮动体顺序。图表逐项回查单位、分母、误差棒、有效位数、样本数与原始结果。只能查看源码时将视觉验收列为未验证。
-2. 逐式核对符号首次定义、向量维度、上下标、符号方向、编号及调用位置。对照摘要、正文、图表、附录、脚本的同一数值。用原始精度重算后再按展示精度比较。
-3. 按目标刊物和稿型的当前要求检查主文件、补充、附信、图源、作者与单位、匿名化、伦理与利益冲突、资助、数据及代码声明、生成式 AI 披露等适用项。检查文件名、元数据、仓库链接、批注和修订记录。无法代作者确认的事实留为待核。
-4. 对公开或匿名材料分别检查接收人是否有权限，是否泄露身份、未公开数据、第三方材料或绝对路径。不要把能打开本机文件当成审稿人可访问。实际投稿、接受全部修订、发信或公开仓库需要对应授权。
+1. Inspect the rendered PDF for column spans, font sizes, line weights, clipping, legends, grayscale legibility, equation overflow, whitespace, and float order. Trace units, denominators, error bars, significant digits, and sample sizes in each figure and table back to the original results. If only source files are available, mark visual checks as unverified.
+2. Check each equation for first definitions, vector dimensions, subscripts, superscripts, signs, inequality directions, numbering, and cross-references. Compare repeated values across the abstract, main text, figures, tables, appendices, and scripts. Recompute at full precision before comparing at the displayed precision.
+3. Apply the current requirements for the target journal and article type. Check the main file, supplements, cover letter, source figures, authors and affiliations, anonymization, ethics and conflict disclosures, funding, data and code statements, and generative AI disclosure where applicable. Inspect file names, metadata, repository links, comments, and revision history. Flag facts that only an author can confirm.
+4. Check recipient access separately for public and anonymous materials. Look for exposed identities, unpublished data, third-party material, and absolute paths. A local file opening successfully says nothing about reviewer access. Obtain the relevant authorization before submitting, accepting all tracked changes, sending email, or making a repository public.
 
-## 可选的只读 LaTeX 预检
+## Optional read-only LaTeX check
 
-从包含本指南的 references 目录的上一级目录执行，Python 3.9+，仅标准库。
+Run this command from the parent of the `references/` directory containing this guide. It requires Python 3.9 or later and uses only the standard library.
 
 ```sh
 python3 scripts/tex_audit.py /path/to/paper/main.tex --json
 ```
 
-默认项目根为入口的父目录。主入口位于子目录而编译从项目根启动时，添加 `--root /path/to/paper`。一次只查一个入口，独立附录分开查。返回 0 表示本检查范围内无发现，1 表示有错误或待确认项，2 表示参数或入口不可用。
+The project root defaults to the main file's parent directory. If the entry point is in a subdirectory and compilation starts from the project root, add `--root /path/to/paper`. Check one entry point at a time. Run a separate check for each independently compiled appendix. Exit code 0 means the scan found no issues within its scope, 1 indicates errors or items for review, and 2 indicates invalid arguments or an unusable entry point.
 
-脚本检查可达的 UTF-8 源文件、常见标签、引用键和图路径，不执行项目。遇到条件编译、宏拼路径、自动生成文件和外部标签时，手工确认实际依赖。脚本发现与真实编译结果有差异时解释原因。键能解析只说明能找到条目。引用是否支持原句仍需打开原文。
+The checker scans reachable UTF-8 source files, common labels, citation keys, and figure paths without running the project. Verify actual dependencies manually for conditional compilation, paths built from macros, generated files, and external labels. Explain discrepancies between static findings and compilation results. A resolved citation key establishes that an entry exists. Read the source to determine whether it supports the sentence.
 
-## 先审后改和在线协作
+## Review, edit, and verify shared work
 
-- 只读请求直接给判断和方案。收到明确改稿授权后，先记录当前版本和目标范围。多个副本以用户指定的在用稿为准。
-- 做最小局部修改，保留既有修订、第三方修改、标签和引用。写前发现版本变化时重读并合并，冲突无法判定时只暂停冲突部分。避免用旧快照覆盖协作者。
-- 修改后回读并对照差异。检查所有受影响的定理、正文、交叉引用、摘要及补充入口。可安全编译时对照改前改后日志，分开报告新增问题与原有警告。处理孤立的手工式号和页码。
-- 只把已验证的动作说成已完成。区分草案、本地落盘、远端写入、待接受修订、编译通过和渲染复核。除非用户要求，不附加新版 PDF。
+- For read-only requests, give findings and a plan. Before making authorized edits, record the current version and scope. When several copies exist, use the active manuscript the user identifies.
+- Make the smallest local changes that resolve the issue. Preserve existing tracked changes, collaborators' edits, labels, and citations. If the version changes before writing, reread and merge. Pause only the part affected by an unresolved conflict. Never overwrite collaborators' work with an old snapshot.
+- Read back the changes and inspect the diff. Recheck every affected theorem, passage, cross-reference, abstract claim, and supplement entry point. When compilation is safe, compare logs before and after the edits. Separate new issues from existing warnings and fix stale hard-coded equation or page numbers.
+- Report completed actions only when verified. Distinguish a draft, a local save, a remote update, tracked changes awaiting acceptance, a successful build, and visual inspection of the rendered pages. Provide a revised PDF only if requested.

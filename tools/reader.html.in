@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>SCI Paper Skills · SCI 论文写作与投稿前自查提示词</title>
-<meta name="description" content="可搜索、复制的中文科研提示词手册，覆盖研究设计、创新性评估、模拟审稿、引文核查、LaTeX 排版与投稿前检查。支持离线使用。">
+<title>SCI Paper Skills · Research, Writing and Peer Review Prompts</title>
+<meta name="description" content="Search and copy ${count} English prompts for research design, academic writing, peer review, citation verification and LaTeX checks. Use the library online or install one Codex skill.">
 <style>
 :root{--paper:#faf9f5;--ink:#202e2c;--teal:#10574d;--dim:#586865;--line:#d7ded9;--rust:#954322}
 *{box-sizing:border-box}
-body{margin:auto;width:min(1100px,91%);background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:auto;width:min(1100px,91%);background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
 h1,h2,h3,p,pre{margin:0}
-h1,h3{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;line-height:1.4}
+h1,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.4}
 h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.035em;font-weight:500}
 h2,.cap{color:var(--dim);font-size:13px;letter-spacing:.08em;font-weight:600}
 h3{font-size:21px;overflow-wrap:anywhere}
@@ -21,7 +21,7 @@ h3{font-size:21px;overflow-wrap:anywhere}
 .cap a.skill-download{color:white;background:var(--teal);padding:5px 12px;border-radius:5px}
 .cap a{font:inherit;letter-spacing:normal;margin:0}
 .cap a:hover,.cap a:focus-visible{text-decoration:underline}
-.mast p{color:var(--dim);font-size:15px}
+.mast p{color:var(--dim);font-size:15px;overflow-wrap:anywhere}
 main{display:grid;grid-template-columns:255px minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start;padding-bottom:90px}
 aside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
 button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:5px;background:transparent}
@@ -47,9 +47,8 @@ a:hover{text-decoration:underline}
 summary{width:fit-content;cursor:pointer;color:var(--teal);font-size:14px;font-weight:600;padding:10px 4px 0 0}
 details[open] summary span:first-child,details:not([open]) summary span:last-child{display:none}
 pre{border-top:1px solid var(--line);padding-top:14px;font:inherit}
-.field strong{font-size:13px;color:var(--dim);font-weight:500;letter-spacing:.02em}
-.field::before{content:attr(data-name);font-size:15px;color:var(--teal);font-weight:650;margin-right:.65em}
-.field.match::before{color:var(--rust);background:#fff1d9}
+.field strong{font-size:15px;color:var(--teal);font-weight:650;letter-spacing:.01em}
+.field.match strong{color:var(--rust);background:#fff1d9}
 #notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:5px;padding:9px 18px;width:max-content;max-width:92%}
 #notice:empty,[hidden]{display:none}
 @media(max-width:740px){
@@ -61,32 +60,34 @@ pre{border-top:1px solid var(--line);padding-top:14px;font:inherit}
  .meta{margin:6px 0}
  article{padding:14px 16px 18px}
  h3{font-size:19px}
+ header{align-items:flex-start;flex-wrap:wrap}
+ .skill-links{gap:8px 12px}
 }
 @media print{aside,button,#notice{display:none}main{display:block}article{break-inside:avoid}}
 </style>
 <noscript><style>aside,header button{display:none}main{display:block}</style></noscript>
 <div class="mast">
-  <div class="cap"><span>科研提示词手册 · ${count} 条</span>
+  <div class="cap"><span>RESEARCH LIBRARY · ${count} PROMPTS</span>
     <div class="skill-links">
       <a href="https://github.com/xyirabbitcc/sci-paper-skills/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md ↗</a>
-      <a href="https://github.com/xyirabbitcc/sci-paper-skills" target="_blank" rel="noopener noreferrer">安装说明 ↗</a>
-      <a class="skill-download" href="https://xyirabbitcc.github.io/sci-paper-skills/downloads/sci-paper-skills.zip" download>下载 Skill ZIP ↓</a>
+      <a href="https://github.com/xyirabbitcc/sci-paper-skills" target="_blank" rel="noopener noreferrer">Installation guide ↗</a>
+      <a class="skill-download" href="https://xyirabbitcc.github.io/sci-paper-skills/downloads/sci-paper-skills.zip" download>Download skill ZIP ↓</a>
     </div>
   </div>
   <h1>SCI Paper Skills</h1>
-  <p>在 Codex 中用 <code>$$sci-paper-skills</code> 直接描述任务，或在这里搜索并复制提示词。</p>
+  <p>Describe your task in Codex with <code>$$sci-paper-skills</code> or find and copy a prompt below.</p>
 </div>
 <main>
   <aside>
-    <input id="query" type="search" placeholder="搜索标题、编号或正文" aria-label="搜索提示词">
-    <div class="meta"><output id="total" aria-live="polite">共 ${count} 条</output><button id="reset">重置</button></div>
-    <nav aria-label="按研究任务筛选">
-      <button data-group="all" aria-pressed="true">全部 <span>${count}</span></button>
+    <input id="query" type="search" placeholder="Search by ID or keyword" aria-label="Search prompts">
+    <div class="meta"><output id="total" aria-live="polite">${count} prompts</output><button id="reset">Reset</button></div>
+    <nav aria-label="Filter by research task">
+      <button data-group="all" aria-pressed="true">All prompts <span>${count}</span></button>
       ${tabs}
     </nav>
   </aside>
   <div>
-    <p id="empty" hidden>没有匹配的提示词。试试其他关键词，或重置筛选。</p>
+    <p id="empty" hidden>No prompts match. Try another keyword or reset the filters.</p>
     ${sections}
   </div>
 </main>
@@ -115,22 +116,22 @@ function filter(changed = true) {
       shown++;
       const matches = [];
       const hit = value => terms.some(term => value.toLowerCase().includes(term));
-      if (hit(title)) matches.push('分类');
-      if (hit(heading)) matches.push('标题');
+      if (hit(title)) matches.push('Category');
+      if (hit(heading)) matches.push('Title');
       for (const field of fields) {
         const found = hit(field.dataset.name + ' ' + field.textContent);
         field.classList.toggle('match', found);
         if (found) matches.push(field.dataset.name);
       }
-      if (!fields.length && hit(body.textContent)) matches.push('正文');
+      if (!fields.length && hit(body.textContent)) matches.push('Prompt text');
       const hits = card.querySelector('.hits');
       hits.hidden = !matches.length;
-      hits.textContent = matches.length ? '匹配于 ' + matches.join(' · ') : '';
+      hits.textContent = matches.length ? 'Found in ' + matches.join(' · ') : '';
     }
     section.hidden = !shown;
     total += shown;
   }
-  document.querySelector('#total').textContent = '共 ' + total + ' 条';
+  document.querySelector('#total').textContent = total + (total === 1 ? ' prompt' : ' prompts');
   document.querySelector('#empty').hidden = total > 0;
   const main = document.querySelector('main');
   if (changed && main.getBoundingClientRect().top < -30) main.scrollIntoView();
@@ -145,7 +146,7 @@ for (const button of document.querySelectorAll('article button')) {
     const card = button.closest('article'), body = card.querySelector('pre');
     try {
       await navigator.clipboard.writeText(body.textContent);
-      notice.textContent = '已复制 ' + card.id;
+      notice.textContent = 'Copied ' + card.id;
     } catch {
       card.querySelector('details').open = true;
       const selection = window.getSelection();
@@ -153,7 +154,7 @@ for (const button of document.querySelectorAll('article button')) {
       range.selectNodeContents(body);
       selection.removeAllRanges();
       selection.addRange(range);
-      notice.textContent = '已选中提示词，请手动复制';
+      notice.textContent = 'Prompt selected. Use your device’s copy command.';
     }
     clearTimeout(timer);
     timer = setTimeout(() => notice.textContent = '', 2600);

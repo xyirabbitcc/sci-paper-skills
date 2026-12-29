@@ -1,4 +1,4 @@
 interface:
-  display_name: "SCI Research · 研究设计与证据核验"
-  short_description: "从研究问题和相邻文献出发，设计能区分竞争解释的验证方案"
-  default_prompt: "用 $sci-research 检查我的研究缺口和证据，找出能推翻主张的最小检验。"
+  display_name: "SCI Research"
+  short_description: "Check novelty and design tests of competing explanations"
+  default_prompt: "Use $sci-research to evaluate my research gap and evidence. Find the smallest test that could refute my claim."

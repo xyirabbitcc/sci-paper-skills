@@ -50,7 +50,7 @@ class ToolkitTest(unittest.TestCase):
                     self.assertEqual(parts[1::2], headings)
                     fields = dict(zip(headings, map(str.strip, parts[2::2])))
                     self.assertTrue(all(fields.values()))
-                    self.assertRegex(fields["Input"], r"^必填【.+】\n选填【.+】$")
+                    self.assertRegex(fields["Input"], r"^Required \[.+\]\nOptional \[.+\]$")
                     steps = re.findall(r"^(\d+)\. ", fields["Execution Protocol"], re.M)
                     self.assertEqual(steps[:3], ["1", "2", "3"])
         self.assertTrue({f"{g}{n:02d}" for g in "RAWS" for n in range(1, 9)} <= ids)
@@ -66,6 +66,18 @@ class ToolkitTest(unittest.TestCase):
         self.assertGreaterEqual(len(inputs), 32)
         self.assertEqual(saved.count('class="field"'), 8 * len(inputs))
         self.assertEqual(saved.count('class="task"'), len(inputs))
+
+    def test_english_reader_and_installation_links(self):
+        page = build(PROMPTS)
+        self.assertIn('<html lang="en">', page)
+        self.assertIn("downloads/sci-paper-skills.zip", page)
+        self.assertIn("blob/main/SKILL.md", page)
+        self.assertEqual(page.count('aria-label="Copy prompt '), 32)
+        self.assertEqual(page.count('aria-label="Toggle prompt '), 32)
+        for path in PROMPTS.glob("*.md"):
+            for key, _, _ in read_group(path)[1]:
+                self.assertIn(f'aria-label="Copy prompt {key}"', page)
+                self.assertIn(f'href="#{key}"', page)
 
     def test_reader_rejects_duplicate_id_and_escapes_markup(self):
         with TemporaryDirectory() as tmp:

@@ -1,21 +1,21 @@
-# 理论检验
+# Checking theoretical claims
 
-## 按依赖关系复核
+## Trace the proof
 
-给每条关键结论写一份最短证明路线。分别标出定义、外部定理、实际用到的假设、关键计算和结论。保留原文式号，指出第一处无法从上一步推出的式子。对外部定理核实所需的紧致性、可微性、约束资格或其它前提。
+Outline the shortest proof of each central result. Mark the definitions, external theorems, assumptions actually used, key computations, and conclusion. Preserve the paper's equation numbers and identify the first step that does not follow. Verify the hypotheses of each external theorem, including any requirements on compactness, differentiability, or constraint qualifications.
 
-逐项问以下问题，只展开会影响结论的部分。
+Use the following questions selectively. Expand on checks that affect the conclusion.
 
-- **存在与唯一**。最优值能否取到，唯一性指决策变量、输出还是最优值。局部极小如何排除远处更好的点。
-- **量词与信息**。先选策略再观测，还是每个状态各选一次。把“对每种输入存在解”换成“存在一个解适用所有输入”要额外论证。固定对象下常数可依赖它，一致估计要求给出共同的常数和有效邻域。
-- **极限与误差**。记录参数、趋近方向、固定量和是否允许共同变化。渐近上界不蕴含紧性，项趋零不蕴含指定收敛速度。声称精确阶时查匹配下界。一次有限求解不能单独证明渐近判据。
-- **计算到物理量**。检查单位、符号、长度归一化、除数是否可能为零、对数或平方根定义域、变量代换的链式因子。变量误差转化为目标损失需要增长、曲率、活跃分支或其它连接条件。
-- **非光滑点**。检查相等、相切、切换、边界、秩变化和零测集合。交换微分与期望需说明可积控制或适用定理。重置与连续拼接分别处理。
+- **Existence and uniqueness.** Is the optimum attained? What is unique, the decision, output, or optimal value? What rules out a better point far from a local minimum?
+- **Quantifiers and information.** Is a policy fixed before observation, or can a separate decision be made for each state? Going from “for each input there exists a solution” to “one solution works for all inputs” requires proof. Constants may depend on a fixed instance. A uniform estimate needs common constants and a common neighborhood of validity.
+- **Limits and errors.** Record the parameter, direction of approach, fixed quantities, and permitted joint variation. An asymptotic upper bound alone does not establish sharpness. Convergence to zero alone gives no specified rate. Check for a matching lower bound when an exact order is claimed. Solving a problem at one finite parameter value cannot establish an asymptotic criterion.
+- **From calculations to physical quantities.** Check units, signs, length normalization, potentially zero denominators, domains of logarithms and square roots, and chain rule factors under changes of variables. To infer objective loss from a decision error, identify the required growth, curvature, active branches, or other connecting conditions.
+- **Nonsmooth points.** Examine ties, tangencies, switches, boundaries, rank changes, and sets of measure zero. Interchanging differentiation and expectation requires an integrable bound or another applicable theorem. Analyze resets separately from continuous transitions.
 
-## 反例的判定标准
+## Evaluate counterexamples
 
-先抄齐原假设。尝试低维、对称、单分支、退化、内点与边界，再考虑一族对象一起趋近极限。对候选例逐项列出假设是否满足、实际输出、与原结论的冲突。如果违反了一条假设，它只能解释条件的作用。若只暴露某行证明无效，将问题归为证明缺口。数值搜索用于定位候选，解析或严格界用于作出数学判断。
+Copy all original assumptions first. Try low-dimensional, symmetric, single-branch, degenerate, interior, and boundary cases. Then let a family of instances vary with the limiting parameter. For each candidate, check every assumption, compute the actual outcome, and state where it conflicts with the claim. A case that violates an assumption can illustrate its role. A failed proof step alone establishes a proof gap. Use numerical searches to locate candidates and analytical arguments or rigorous bounds to settle the mathematical question.
 
-## 示例
+## Example
 
-假设一次调用的误差满足对每个固定整数 m ≥ 1 有 e(m,h) = m h²。固定 m 确实是二阶。取 h = 1/j，m = j，误差为 h，故全体 m 上没有统一的二阶界。若原定理只说固定 m，此构造并不反驳它。可对 m 有统一上界的子族换用共同常数。
+Suppose a single call has error e(m, h) = m h² for every fixed integer m ≥ 1. For fixed m the error is second order. Set h = 1/j and m = j. The error is then h, so no second-order bound holds uniformly over all m. The fixed-m statement remains valid. On any subfamily with a common upper bound on m, that bound serves as a common constant.

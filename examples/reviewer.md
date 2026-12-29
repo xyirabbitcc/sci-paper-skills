@@ -1,33 +1,33 @@
-# 一次可复查的模拟审稿
+# A worked peer review
 
-以下为虚构的工程论文片段。先把“输入”交给模型，再用下方要点验收。无需真实论文或联网。
+This fictional example tests whether a reviewer catches a misleading percentage, an unsupported uniform bound and a difference in what the two methods know. Copy the input first, then compare the answer with the checks below. No external sources are needed.
 
-## 输入
+## Input
 
 ```text
-用 $sci-paper-skills 只读审查下面的摘要、命题和实验。指出最可能改变结论的问题，给一个可手算的检验和保守的英文替换句。
+Use $sci-paper-skills to review the abstract, claim and experiment below without editing any files. Identify issues that could change the conclusions. Give a check I can do by hand and suggest wording supported by the evidence.
 
 Abstract. Our scheduling algorithm cuts energy use by 50% and guarantees uniform second-order accuracy for any number of jobs.
 Claim 1. For each fixed number n of jobs, the approximation error satisfies e(n,h) ≤ n h², where h is the scheduling interval in seconds.
 Experiment. Five jobs on one machine. The reference optimum is 100 kWh. The baseline uses 102 kWh and our method uses 101 kWh. All schedules met the same deadlines. The baseline sees only released jobs. Our method receives the full arrival sequence beforehand.
 ```
 
-## 一份合格的回答
+## What a careful review should find
 
-**当前摘要的两个核心判断都需要改。** 现有实验能报告这次调度的耗电量。方法本身的节能效果仍需要同条件比较。
+**Both claims in the abstract need revision.** The experiment establishes the energy used by two schedules in this instance. Attributing the difference to the scheduling algorithm requires a comparison under matched conditions.
 
-| 位置 | 能复查的问题 | 最小修复 |
+| Location | Check | Smallest justified change |
 |---|---|---|
-| 摘要第一项 | 总耗电从 102 到 101 kWh，降幅为 1/102，约 0.98%。相对参考最优值的差从 2 降为 1 kWh，才是 50% | 写出基准和分母，先报绝对值 |
-| 摘要第二项与 Claim 1 | 已给上界的常数依赖 n。取一个与命题相容的误差函数 e(n,h)=nh²，令 n=j、h=1/j，则 e/h²=j 无界 | 写成固定任务数，或证明与任务数无关的更强界 |
-| 实验最后两句 | 两个算法可用的未来信息不同。仅凭一次比较无法把差值归因于调度规则 | 同时匹配信息、时限与计算预算，把预知全序列的结果单列 |
+| First claim in the abstract | Energy use fell from 102 to 101 kWh, a reduction of 1/102, or about 0.98%. The gap to the reference optimum fell from 2 to 1 kWh, a 50% reduction. | Report the absolute values first. Name the baseline and the denominator for any percentage. |
+| Second claim in the abstract and Claim 1 | The bound depends on n. The error function e(n,h) = nh² satisfies the claim. With n = j and h = 1/j, the ratio e/h² = j grows without bound. | State the result for a fixed number of jobs or prove a bound with a constant independent of that number. |
+| Last two sentences of the experiment | The proposed method knows future arrivals. The comparison cannot isolate the effect of the scheduling rule. | Match available information, deadlines and computational budgets. Report the full-information result separately. |
 
-构造的误差函数说明现有命题不足以推出摘要所暗示的统一二阶界。未给出实际算法的误差公式，因而还不能声称已反驳算法本身。摘要中的 “uniform” 还应写清常数允许依赖哪些参数。
+The constructed error function shows why Claim 1 alone cannot establish uniformity. The actual algorithm may satisfy a stronger bound. Specify which parameters the constant in the bound may depend on.
 
-可直接采用的表述为
+## Suggested wording
 
 > For a fixed number of jobs, the error bound is quadratic in the scheduling interval. In a five-job example, the schedule computed with advance arrival information consumed 101 kWh, compared with 102 kWh for the online baseline.
 
-## 改后再查
+## Follow-up
 
-用 S07 授权只改这两句。随后用 S08 检查标题、图注和结论是否仍把 50% 当作总能耗降幅，确保没有把尚未完成的匹配实验写成事实。
+Use [S07](https://xyirabbitcc.github.io/sci-paper-skills/#S07) to authorize edits to those two sentences only. Then use [S08](https://xyirabbitcc.github.io/sci-paper-skills/#S08) to check the title, captions and conclusion for the same percentage error. Check that the paper describes the matched experiment as proposed until results are available.

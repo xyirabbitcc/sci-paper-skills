@@ -1,27 +1,27 @@
-# 从现有结果反推下一次实验
+# Choosing the next experiment
 
-以下案例完全虚构，适合测试模型能否区分研究问题与现有估计对象。
+This fictional example tests whether a reviewer can distinguish the research question from what the current evaluation measures.
 
-## 输入
+## Input
 
 ```text
-用 $sci-paper-skills 帮我判断研究方向。6 台机器各连续采集 500 次读数。每台机器的记录都按行随机拆分，80% 训练、20% 测试。新模型的平均绝对误差比基线低 6%。我想写成“能改善未见设备上的故障预测”。仅给建议。
+Use $sci-paper-skills to assess my research direction. We collected 500 consecutive readings from each of six machines. For each machine we randomly assigned 80% of the rows to training and 20% to testing. The new model achieved 6% lower mean absolute error than the baseline. Can I claim that it improves fault prediction on unseen machines? Give advice only.
 ```
 
-## 预期决策
+## Recommended decision
 
-保留研究方向。当前测试混合了来自已见设备的相邻记录，能支持的比较限于这个拆分协议。若“故障预测”指事件预警，还需明确预测时距、事件定义以及连续量的平均绝对误差与预警决策的关系。
+**Keep the research question and change the evaluation.** The random split can place adjacent observations from the same machine in training and testing. The reported comparison covers machines seen during training. If fault prediction means early warning, define the event and forecast horizon, then explain how mean absolute error on the continuous target relates to the warning decision.
 
-**最值得做的检查**是按整台机器留出。每次留出一台，剩余五台内完成拟合、预处理与选参。所有方法使用相同预测时刻可见的历史信息。若存在跨设备时间漂移，再加入时间顺序限制并隔离重叠窗口。保留每台机器的结果、样本数、绝对误差和与基线的配对差值。六个折的训练数据有重叠，不把折分数当成六次相互独立的训练实验。
+**Hold out one entire machine at a time.** Fit the model, estimate preprocessing parameters and tune hyperparameters using only the other five machines. Give each method the same history available at prediction time. If conditions drift over time across machines, enforce chronological splits and separate overlapping windows. Report each machine's sample size, absolute errors and paired differences from the baseline. Because training sets overlap, the six fold scores are statistically dependent.
 
-| 结果 | 能支持的结论 |
+| Outcome | Interpretation and next step |
 |---|---|
-| 大部分设备的改善方向一致 | 报告这些设备上的迁移结果及离散程度，界定外推范围 |
-| 改善集中在一台设备 | 核查该设备的尺度、样本权重和先验差异 |
-| 随机拆分改善，按设备留出无改善 | 将现有证据限定于已见设备，进一步区分时间邻近性与设备特征依赖 |
+| Most machines show an improvement | Report transfer performance and its variation across those machines. State the population to which the result might generalize. |
+| One machine accounts for most of the improvement | Examine its measurement scale, sample weight and underlying distribution. |
+| Only the random split shows an improvement | Limit the claim to previously seen machines. Test whether the gain depends on adjacent observations or machine-specific features. |
 
-现阶段可写为
+## Wording supported by the current report
 
 > Under a random within-machine split, the model reduced mean absolute error by 6% relative to the baseline.
 
-这里的 6% 来自输入陈述。未提供原始预测与标签，算术、对照公平性和分组复验均待核实。
+The 6% figure comes from the supplied description. Raw predictions and labels are unavailable, so the arithmetic, fairness of the comparison and performance on held-out machines remain unverified.

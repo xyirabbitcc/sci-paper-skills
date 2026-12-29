@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>SCI Paper Skills · SCI 论文写作与投稿前自查提示词</title>
-<meta name="description" content="可搜索、复制的中文科研提示词手册，覆盖研究设计、创新性评估、模拟审稿、引文核查、LaTeX 排版与投稿前检查。支持离线使用。">
+<title>SCI Paper Skills · Research, Writing and Peer Review Prompts</title>
+<meta name="description" content="Search and copy 32 English prompts for research design, academic writing, peer review, citation verification and LaTeX checks. Use the library online or install one Codex skill.">
 <style>
 :root{--paper:#faf9f5;--ink:#202e2c;--teal:#10574d;--dim:#586865;--line:#d7ded9;--rust:#954322}
 *{box-sizing:border-box}
-body{margin:auto;width:min(1100px,91%);background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:auto;width:min(1100px,91%);background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
 h1,h2,h3,p,pre{margin:0}
-h1,h3{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;line-height:1.4}
+h1,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.4}
 h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.035em;font-weight:500}
 h2,.cap{color:var(--dim);font-size:13px;letter-spacing:.08em;font-weight:600}
 h3{font-size:21px;overflow-wrap:anywhere}
@@ -21,7 +21,7 @@ h3{font-size:21px;overflow-wrap:anywhere}
 .cap a.skill-download{color:white;background:var(--teal);padding:5px 12px;border-radius:5px}
 .cap a{font:inherit;letter-spacing:normal;margin:0}
 .cap a:hover,.cap a:focus-visible{text-decoration:underline}
-.mast p{color:var(--dim);font-size:15px}
+.mast p{color:var(--dim);font-size:15px;overflow-wrap:anywhere}
 main{display:grid;grid-template-columns:255px minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start;padding-bottom:90px}
 aside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
 button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:5px;background:transparent}
@@ -47,9 +47,8 @@ a:hover{text-decoration:underline}
 summary{width:fit-content;cursor:pointer;color:var(--teal);font-size:14px;font-weight:600;padding:10px 4px 0 0}
 details[open] summary span:first-child,details:not([open]) summary span:last-child{display:none}
 pre{border-top:1px solid var(--line);padding-top:14px;font:inherit}
-.field strong{font-size:13px;color:var(--dim);font-weight:500;letter-spacing:.02em}
-.field::before{content:attr(data-name);font-size:15px;color:var(--teal);font-weight:650;margin-right:.65em}
-.field.match::before{color:var(--rust);background:#fff1d9}
+.field strong{font-size:15px;color:var(--teal);font-weight:650;letter-spacing:.01em}
+.field.match strong{color:var(--rust);background:#fff1d9}
 #notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:5px;padding:9px 18px;width:max-content;max-width:92%}
 #notice:empty,[hidden]{display:none}
 @media(max-width:740px){
@@ -61,867 +60,869 @@ pre{border-top:1px solid var(--line);padding-top:14px;font:inherit}
  .meta{margin:6px 0}
  article{padding:14px 16px 18px}
  h3{font-size:19px}
+ header{align-items:flex-start;flex-wrap:wrap}
+ .skill-links{gap:8px 12px}
 }
 @media print{aside,button,#notice{display:none}main{display:block}article{break-inside:avoid}}
 </style>
 <noscript><style>aside,header button{display:none}main{display:block}</style></noscript>
 <div class="mast">
-  <div class="cap"><span>科研提示词手册 · 32 条</span>
+  <div class="cap"><span>RESEARCH LIBRARY · 32 PROMPTS</span>
     <div class="skill-links">
       <a href="https://github.com/xyirabbitcc/sci-paper-skills/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md ↗</a>
-      <a href="https://github.com/xyirabbitcc/sci-paper-skills" target="_blank" rel="noopener noreferrer">安装说明 ↗</a>
-      <a class="skill-download" href="https://xyirabbitcc.github.io/sci-paper-skills/downloads/sci-paper-skills.zip" download>下载 Skill ZIP ↓</a>
+      <a href="https://github.com/xyirabbitcc/sci-paper-skills" target="_blank" rel="noopener noreferrer">Installation guide ↗</a>
+      <a class="skill-download" href="https://xyirabbitcc.github.io/sci-paper-skills/downloads/sci-paper-skills.zip" download>Download skill ZIP ↓</a>
     </div>
   </div>
   <h1>SCI Paper Skills</h1>
-  <p>在 Codex 中用 <code>$sci-paper-skills</code> 直接描述任务，或在这里搜索并复制提示词。</p>
+  <p>Describe your task in Codex with <code>$sci-paper-skills</code> or find and copy a prompt below.</p>
 </div>
 <main>
   <aside>
-    <input id="query" type="search" placeholder="搜索标题、编号或正文" aria-label="搜索提示词">
-    <div class="meta"><output id="total" aria-live="polite">共 32 条</output><button id="reset">重置</button></div>
-    <nav aria-label="按研究任务筛选">
-      <button data-group="all" aria-pressed="true">全部 <span>32</span></button>
-      <button data-group="0" aria-pressed="false">选题、文献与研究设计 <span>8</span></button>
-<button data-group="1" aria-pressed="false">严苛审稿与证据审查 <span>8</span></button>
-<button data-group="2" aria-pressed="false">写作、结构与图表 <span>8</span></button>
-<button data-group="3" aria-pressed="false">投稿材料与改后复核 <span>8</span></button>
+    <input id="query" type="search" placeholder="Search by ID or keyword" aria-label="Search prompts">
+    <div class="meta"><output id="total" aria-live="polite">32 prompts</output><button id="reset">Reset</button></div>
+    <nav aria-label="Filter by research task">
+      <button data-group="all" aria-pressed="true">All prompts <span>32</span></button>
+      <button data-group="0" aria-pressed="false">Research design <span>8</span></button>
+<button data-group="1" aria-pressed="false">Peer review <span>8</span></button>
+<button data-group="2" aria-pressed="false">Academic writing <span>8</span></button>
+<button data-group="3" aria-pressed="false">Submission checks <span>8</span></button>
     </nav>
   </aside>
   <div>
-    <p id="empty" hidden>没有匹配的提示词。试试其他关键词，或重置筛选。</p>
-    <section data-group="0"><h2>选题、文献与研究设计</h2><article id="R01"><header><h3><a href="#R01">R01</a> 把选题改成可被推翻的问题</h3><button aria-label="复制 R01 提示词">复制全文</button></header><p class="task">把下面的方向收敛为一个主要研究问题，指出什么发现足以改变研究决策。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 R01 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是研究设计顾问，擅长把科学动机转化为可判定的问题，识别竞争解释。
+    <p id="empty" hidden>No prompts match. Try another keyword or reset the filters.</p>
+    <section data-group="0"><h2>Research design</h2><article id="R01"><header><h3><a href="#R01">R01</a> Turn a broad topic into a testable question</h3><button aria-label="Copy prompt R01">Copy prompt</button></header><p class="task">Formulate one primary research question and identify a finding that would change the research plan.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt R01"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a research design adviser who turns scientific motivations into testable questions and identifies competing explanations.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-研究方向可能同时包含多个问题。若观察到任意一种结果都能解释成成功，下一轮实验就无法决定是否继续。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+A topic can encompass several questions. If every possible outcome counts as a success, the next experiment cannot tell the team whether to proceed.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-把下面的方向收敛为一个主要研究问题，指出什么发现足以改变研究决策。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Formulate one primary research question and identify a finding that would change the research plan.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【研究方向、要解释的现象或要改善的决策】
-选填【已有数据或推导、可用资源、现有方法、目标领域】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Research topic, phenomenon to explain, or decision to improve]
+Optional [Existing data or derivations, available resources, current methods, target field]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-把研究者的预期和已经获得的证据分开。没有数据的量用符号或待测项表示。不要虚构效应量或文献。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Separate the researchers&#x27; expectations from the evidence in hand. Use symbols for unknown quantities or flag them for measurement. Never invent effect sizes or references.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 确定对象、作用条件、决策时可用的信息、比较基准及主要结果。理论研究注明参数域和量词。
-2. 给出最有竞争力的替代解释，指出两者作出不同预测的条件。
-3. 设计一个能区分两者的最小检验，写明结果支持、反驳或不足以区分时分别怎么做。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Identify the object of study, relevant conditions, information available at decision time, benchmark, and primary outcome. For theoretical work, specify the parameter domain and quantifiers.
+2. State the strongest competing explanation and identify conditions under which the two explanations predict different outcomes.
+3. Design the smallest test that can distinguish them. Specify what to do if the result supports the proposed explanation, contradicts it, or leaves the alternatives unresolved.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-先给一句研究问题，再给一张表，列出解释、可观测预测、判别条件与后续决策。最后指出最先应取得的一项证据。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+State the research question in one sentence. Provide a table of explanations, observable predictions, conditions that distinguish them, and follow-up decisions. End with the first piece of evidence to obtain.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-尝试举出一个会使主张失效的结果。若举不出，缩小命题，或说明当前材料只能支持探索性提问。</span></pre></details></article>
-<article id="R02"><header><h3><a href="#R02">R02</a> 定义、变量与目标是否对齐</h3><button aria-label="复制 R02 提示词">复制全文</button></header><p class="task">检查每个核心概念的定义是否过宽、过窄或过度依赖某个算例，追踪结果变量是否被替换。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 R02 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是方法学审稿人，负责构念效度、测量与数学模型的一致性。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Give one outcome that would falsify the claim. If none is apparent, narrow the claim or explain why the available material supports only an exploratory question.</span></pre></details></article>
+<article id="R02"><header><h3><a href="#R02">R02</a> Align definitions, variables, and objectives</h3><button aria-label="Copy prompt R02">Copy prompt</button></header><p class="task">Check each central definition for excessive breadth, undue restrictions, or dependence on a particular example. Trace any change in the outcome variable.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt R02"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a methods reviewer specializing in construct validity and the fit between measurements and mathematical models.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-同一个名称可能指理论对象、可观测的代理量或最终决策目标。它们之间的关系会决定结论能否推广。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+A single term can refer to a theoretical construct, an observable proxy, or the ultimate decision objective. How they relate affects whether the conclusions generalize.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-检查每个核心概念的定义是否过宽、过窄或过度依赖某个算例，追踪结果变量是否被替换。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Check each central definition for excessive breadth, undue restrictions, or dependence on a particular example. Trace any change in the outcome variable.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【研究问题、概念定义、方法与主要结果】
-选填【领域定义来源、符号表、数据字典、目标应用】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Research question, definitions, methods, and main results]
+Optional [Sources for disciplinary definitions, notation, data dictionary, intended application]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-以稿件和可核实来源为依据。区分作者定义与领域惯例。缺乏公认定义时列明语境，避免捏造共识。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Use the manuscript and verifiable sources. Distinguish author-defined terms from disciplinary conventions. Where no consensus exists, specify the context and avoid claims of agreement.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 概括每个概念的一般含义，再列本文的适用对象、排除对象和操作化定义。
-2. 沿公式、数据列、指标、图表、结论追踪变量角色、单位、方向及归一化。
-3. 为有疑义的定义构造应包含而遗漏、或应排除却纳入的例子。检查代理量能否推出目标量的变化。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Summarize the general meaning of each concept. Then state what the paper includes, what it excludes, and how it operationalizes the concept.
+2. Track each variable&#x27;s role, units, direction, and normalization through equations, data columns, metrics, figures, tables, and conclusions.
+3. For each questionable definition, construct an example it wrongly excludes or admits. Test whether a change in the proxy implies a change in the target outcome.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-给出概念对照表和最影响解释的原句。每个问题附定位、误读后果和一条修正句或所需验证。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Provide a table comparing the definitions and quote the sentences that most affect interpretation. For each issue, give its location, the likely consequence of a misreading, and a replacement sentence or the validation needed.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-将修正后的结论还原为原始变量。若需要尚未证明的等价性或因果关系，保留这项限制。</span></pre></details></article>
-<article id="R03"><header><h3><a href="#R03">R03</a> 优先寻找能推翻创新性的文献</h3><button aria-label="复制 R03 提示词">复制全文</button></header><p class="task">主动寻找对创新主张威胁最大的先例，明确哪些部分已有覆盖，哪些增量仍站得住。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 R03 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是负责查新和复核优先权的领域研究员，熟悉跨术语检索及原始文献判读。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Restate each revised conclusion in terms of the original variables. Identify any unproven equivalence or causal link the conclusion still requires.</span></pre></details></article>
+<article id="R03"><header><h3><a href="#R03">R03</a> Search for prior work that challenges novelty</h3><button aria-label="Copy prompt R03">Copy prompt</button></header><p class="task">Find the strongest precedents for each claimed contribution. Identify what earlier work already establishes and what contribution remains defensible.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt R03"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a subject specialist who evaluates claims of priority by searching across terminologies and reading primary sources.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-同一问题可能已有异名表述。只检索论文的自有术语，容易遗漏能直接推出核心结果的工作。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+A field may use several names for the same problem. Searching only the manuscript&#x27;s terminology can miss work that directly implies its main result.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-主动寻找对创新主张威胁最大的先例，明确哪些部分已有覆盖，哪些增量仍站得住。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Find the strongest precedents for each claimed contribution. Identify what earlier work already establishes and what contribution remains defensible.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【待核验的创新主张与关键条件】
-选填【代表文献、相邻学科、数据库、检索截止日、可公开关键词】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Novelty claims and the conditions under which they hold]
+Optional [Key references, related disciplines, databases, search cutoff date, search terms cleared for public use]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-只用可公开的概念检索。题名与摘要用于筛选，关键结论需查原文。无法联网时限定在已给材料内，另给待执行检索式。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Use only publicly shareable concepts in search queries. Screen by title and abstract, then verify key findings in the full text. Without online access, limit the assessment to the supplied sources and list searches still to run.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 拆分对象、理论或识别策略、变量关系、应用情境及信息条件。建立同义词和等价数学形式。
-2. 从关键论文向前向后追踪引用，合并预印本与正式版并记录实质差异。
-3. 按直接覆盖能力排序。对最强候选核对原文条件、结论、版本和可定位证据。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Separate the object of study, theory or identification strategy, variable relationships, application setting, and information available. List synonyms and equivalent mathematical formulations.
+2. Trace references cited by key papers and later works that cite them. Group preprints with published versions and record substantive differences.
+3. Rank candidates by how directly they establish the claim. For the strongest matches, verify the assumptions, conclusions, version, and exact location of the evidence.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-给出检索日志、近邻对照表和一段可发表的创新定位。表内保留原文链接、页或定理、覆盖范围、未覆盖部分及未核验项。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Provide a search log, a comparison table for the closest studies, and a publication-ready paragraph positioning the contribution. Include source links, page or theorem numbers, what each source covers, what remains open, and any unverified points.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-如果明天发现同类工作，哪句话最先需要撤回？删除没有足够证据支撑的优先权断言。</span></pre></details></article>
-<article id="R04"><header><h3><a href="#R04">R04</a> 让研究缺口经受反向推导</h3><button aria-label="复制 R04 提示词">复制全文</button></header><p class="task">用最接近的工作尝试解决本文问题，定位第一个实质差异，重写研究缺口。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 R04 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是领域副编辑，负责判断相关工作能否支撑作者提出的具体研究缺口。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Which sentence would have to be withdrawn first if a similar paper surfaced tomorrow? Remove priority claims that lack adequate support.</span></pre></details></article>
+<article id="R04"><header><h3><a href="#R04">R04</a> Test whether prior work closes the research gap</h3><button aria-label="Copy prompt R04">Copy prompt</button></header><p class="task">Apply the closest prior work to the paper&#x27;s problem, identify the first substantive difference, and rewrite the gap statement.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt R04"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are an associate editor assessing whether the literature supports a specific research gap.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-前人研究对象不同，不必然意味着其方法无法解决本文问题。转折句也可能从一个问题偷换到另一个问题。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Methods developed for a different object of study may still solve this problem. A transition can also shift the question midway through an argument.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-用最接近的工作尝试解决本文问题，定位第一个实质差异，重写研究缺口。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Apply the closest prior work to the paper&#x27;s problem, identify the first substantive difference, and rewrite the gap statement.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【相关工作段落、本文主要结论】
-选填【最接近文献的原文、关键定理或方法、目标读者】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Related work section and main conclusions]
+Optional [Full text of the closest studies, relevant theorems or methods, intended audience]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-区分已有结果未讨论、条件不满足、技术上不可推出三种情形。仅凭一条失败路线不能断言所有已有方法都无效。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Distinguish an issue left unaddressed, an unmet assumption, and a result that cannot be derived by the proposed method. One failed approach cannot rule out every existing method.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 把转折前后的内容各写成一句可核验命题，逐项对齐对象和目标。
-2. 建立符号或任务映射，代入已有结果，核对每个必要前提。实证研究对齐样本、估计对象和识别条件。
-3. 标出最远可推到哪一步，定位还需的新证据。若已完全覆盖，重新评估设计或计算上的独立贡献。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Express each side of the transition as a single verifiable proposition. Match the objects of study and objectives point by point.
+2. Map the notation or tasks, apply the existing result, and check each prerequisite. For empirical work, align the samples, estimands, and identification assumptions.
+3. Show how far the existing result takes the argument and where new evidence first becomes necessary. If it covers the whole result, reassess any independent contribution in design or computation.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-依次给出缺口判断、原文定位与映射表、第一处缺失论证，以及符合原稿语言的过渡段。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Give the verdict on the gap, source locations and a mapping table, the first missing argument, and a revised transition in the manuscript&#x27;s language, in that order.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-只读改写中的前后两句，确认它们回答同一个问题。查不到全文时，标记为暂定判断。</span></pre></details></article>
-<article id="R05"><header><h3><a href="#R05">R05</a> 从假设到结论独立推导</h3><button aria-label="复制 R05 提示词">复制全文</button></header><p class="task">重建关键推导，找出第一处缺失前提、错误推理或需要保留的关键不等式。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 R05 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是独立的数学审稿人，擅长从最小假设集核查推导和外部定理的适用性。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Read the two sentences on either side of the revised transition together. Confirm that they address the same question. Mark the verdict as provisional if the full text is unavailable.</span></pre></details></article>
+<article id="R05"><header><h3><a href="#R05">R05</a> Derive the result independently</h3><button aria-label="Copy prompt R05">Copy prompt</button></header><p class="task">Reconstruct the main derivation. Identify the first missing premise or invalid inference and any essential inequality the argument must retain.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt R05"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are an independent mathematical reviewer who checks derivations from minimal assumptions and verifies the applicability of cited theorems.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-一条正确的结论可能附有无效证明。审查时需要把结论的真假与当前证明的完整性分开。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+A true result can have a flawed proof. Assess the truth of the claim and the completeness of the submitted proof separately.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-重建关键推导，找出第一处缺失前提、错误推理或需要保留的关键不等式。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Reconstruct the main derivation. Identify the first missing premise or invalid inference and any essential inequality the argument must retain.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【完整定义、假设和待证命题】
-选填【原证明、引用定理原文、补充推导、重点怀疑的步骤】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Complete definitions, assumptions, and proposition to prove]
+Optional [Original proof, cited theorems in full, supplementary derivations, steps of particular concern]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-沿用原符号和范数。额外假设必须显式写出。没有查到的外部定理标为未核验。数值吻合仅作线索。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Keep the manuscript&#x27;s notation and norms. State additional assumptions explicitly. Mark each unavailable external theorem as unverified. Treat numerical agreement as a clue only.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 先根据定义和假设独立写出证明骨架，标明每个结论依赖什么。
-2. 对照原证明，检查存在与取到、量词次序、边界与退化、余项常数、极限交换和非零除数。
-3. 若某步失败，尝试替代引理或较弱结论，评估是否改变主张及下游结果。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Build a proof outline independently from the definitions and assumptions. Show what each step depends on.
+2. Compare it with the submitted proof. Check existence and attainment, quantifier order, boundary and degenerate cases, constants in remainder bounds, exchanges of limits, and every division by a potentially zero quantity.
+3. If a step fails, try an alternative lemma or a weaker conclusion. Explain any effect on the claim and subsequent results.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-给出总体判断、逐步依赖表、关键公式的可核验推导和最小补证文本。若未发现问题，写明实际覆盖范围。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Give an overall assessment, a stepwise dependency table, a verifiable derivation of the key equations, and the shortest proof text needed to close each gap. If no issue emerges, state exactly what you checked.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-检查补证有无循环依赖、未经声明的光滑性或从局部直接跳到全局的步骤。只将有充分反证的结论判错。</span></pre></details></article>
-<article id="R06"><header><h3><a href="#R06">R06</a> 寻找满足原假设的最小反例</h3><button aria-label="复制 R06 提示词">复制全文</button></header><p class="task">寻找一个尽量简单的有效反例，并判断它影响定理、证明步骤还是对外表述。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 R06 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是专门检验定理适用范围的数学研究者，负责构造可手算或可独立验证的反例。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Check the repair for circularity, unstated smoothness assumptions, and unjustified jumps from local to global conclusions. Declare a conclusion false only with sufficient evidence to refute it.</span></pre></details></article>
+<article id="R06"><header><h3><a href="#R06">R06</a> Find a minimal counterexample under the stated assumptions</h3><button aria-label="Copy prompt R06">Copy prompt</button></header><p class="task">Find the simplest valid counterexample you can and identify whether it challenges the theorem, a proof step, or a claim made elsewhere in the paper.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt R06"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a mathematician testing the scope of a theorem with counterexamples that readers can check by hand or independently reproduce.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-违反某项前提的构造能说明该条件的作用。要否定一个命题，必须在它允许的范围内得到与结论冲突的结果。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+A construction that violates an assumption can illustrate why it matters. Refuting the proposition requires a contradiction within its stated domain.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-寻找一个尽量简单的有效反例，并判断它影响定理、证明步骤还是对外表述。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Find the simplest valid counterexample you can and identify whether it challenges the theorem, a proof step, or a claim made elsewhere in the paper.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【命题原文、全部前提及定义域】
-选填【作者证明、可疑推论、不同章节的说法】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Exact proposition, all assumptions, and domain]
+Optional [Authors&#x27; proof, questionable implications, statements from other sections]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-固定模型和随参数变化的模型族分开检验。不得擅自改变极限次序、信息结构或可行域。浮点误差要有控制。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Test a fixed model separately from a family that varies with a parameter. Preserve the order of limits, information structure, and feasible set. Control floating-point error.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 写出命题的准确否定式，列明哪些常数可依赖对象。
-2. 从标量、相等、边界和退化情形开始。仅在原量词允许时再测试参数联动或变化的对象族。
-3. 对最小候选逐项验算前提，解析比较两侧或给出严格区间，定位矛盾。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Write the precise logical negation of the claim and specify which quantities each constant may depend on.
+2. Start with scalar, equality, boundary, and degenerate cases. Test coupled parameter changes or varying families only if the original quantifiers permit them.
+3. Verify every assumption for the smallest candidate. Compare the two sides analytically or give rigorous interval bounds and identify the contradiction.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-按“候选构造、假设核对表、关键计算、判定、最小修复”输出。无有效反例时报告检验范围和剩余疑点。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Present the candidate, an assumption checklist, key calculations, verdict, and minimal repair in that order. If no valid counterexample emerges, report what you tested and what remains uncertain.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-任何一项假设不满足或无法确认，都不得将候选列为已证反例。搜索未成功也不能替代证明。</span></pre></details></article>
-<article id="R07"><header><h3><a href="#R07">R07</a> 设计最有区分力的实验</h3><button aria-label="复制 R07 提示词">复制全文</button></header><p class="task">针对当前机制主张设计最低成本且有判别力的实验，明确什么结果会改变论文结论。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 R07 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是拟定实验协议的研究方法专家，负责在有限资源内区分方法机制和替代解释。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Withhold a verdict of refutation if any assumption fails or remains unverified. An unsuccessful search does not prove the theorem.</span></pre></details></article>
+<article id="R07"><header><h3><a href="#R07">R07</a> Design an experiment that distinguishes competing explanations</h3><button aria-label="Copy prompt R07">Copy prompt</button></header><p class="task">Design the least costly experiment that can distinguish the mechanisms. Specify which outcomes would change the paper&#x27;s conclusion.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt R07"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a methods specialist designing experiments that distinguish the proposed mechanism from alternatives under a limited budget.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-优于某个基线可能来自更多信息、数据或计算预算。最值得优先做的是会改变结论的对照。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+An advantage over a baseline may reflect extra information, more data, or a larger compute budget. Give priority to comparisons that could change the conclusion.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-针对当前机制主张设计最低成本且有判别力的实验，明确什么结果会改变论文结论。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Design the least costly experiment that can distinguish the mechanisms. Specify which outcomes would change the paper&#x27;s conclusion.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【机制主张、现有结果和资源限制】
-选填【研究对象、可用数据、基线实现、实际决策阈值及其来源】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Proposed mechanism, existing results, and resource constraints]
+Optional [Study population or system, available data, baseline implementations, practical decision thresholds and their sources]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-区分预先计划与事后探索。不编造样本量依据、显著性、效应量或结果。无阈值依据时提出确定阈值的办法。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Separate planned tests from exploratory analyses conceived after seeing results. Never invent sample size justifications, significance levels, effect sizes, or findings. If a threshold lacks support, propose how to establish it.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 写出目标机制与最强替代解释各自的可观测预测。
-2. 匹配信息、数据拆分、选参预算及停止准则，设计一次只改变一个因素的关键对照。
-3. 规定独立单位、主要指标、误差评估、失败处理与边界测试。按决策价值和成本排序。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. State the observable predictions of the proposed mechanism and its strongest alternative.
+2. Match the available information, data splits, tuning budgets, and stopping rules. Design a critical comparison that changes one factor at a time.
+3. Specify the independent units, primary metric, error assessment, treatment of failures, and boundary tests. Rank the tests by decision value and cost.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-先给首选实验及理由，再给协议表，列出对照、固定项、变化项、判据、开销和三种结果分别允许的表述。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Recommend the first experiment and explain why. Provide a protocol table covering comparisons, fixed and varied factors, decision criteria, cost, and what can be claimed for each outcome when evidence favors either explanation or remains inconclusive.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-假设得到与预期相反的结果，检查能否据此排除某种解释。若两种预测始终相同，标明该实验只能作描述。</span></pre></details></article>
-<article id="R08"><header><h3><a href="#R08">R08</a> 建立可交给审稿人的证据索引</h3><button aria-label="复制 R08 提示词">复制全文</button></header><p class="task">整理能随修订持续更新的主张与证据索引，识别单点缺证和版本不一致。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 R08 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是研究证据管理员，负责让每一项重要结论能从论文追溯到确切的证明、数据或程序输出。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Suppose the result goes against expectations. Could it rule out an explanation? If both accounts always predict the same result, label the experiment descriptive.</span></pre></details></article>
+<article id="R08"><header><h3><a href="#R08">R08</a> Build an evidence index for reviewers</h3><button aria-label="Copy prompt R08">Copy prompt</button></header><p class="task">Create an index linking claims to evidence that can be updated through revisions. Flag version conflicts and claims that depend on a single piece of evidence.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt R08"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a research data steward who traces each important claim to a specific proof, dataset, or program output.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-正文、历史稿和补充材料可能引用不同版本。相同图号或相同文件名不足以证明它们来自同一次计算。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+The manuscript, earlier drafts, and supplements may use different versions. Matching figure numbers or filenames cannot establish that two results came from the same run.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-整理能随修订持续更新的主张与证据索引，识别单点缺证和版本不一致。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Create an index linking claims to evidence that can be updated through revisions. Flag version conflicts and claims that depend on a single piece of evidence.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【在用稿件及版本标识】
-选填【补充材料、代码、数据字典、运行记录及历史版本】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Current manuscript and version identifier]
+Optional [Supplements, code, data dictionary, run logs, earlier versions]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-只对实际看到或执行的内容标注已核实。保护私有路径、盲审身份及原始数据。缺失来源保留空缺原因。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Mark only material you actually inspected or computations you ran as verified. Protect private paths, identities under anonymous review, and raw data. Record the reason for each missing source.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 从摘要、贡献和结论抽取原子主张，分配稳定 ID，记录最强措辞与成立条件。
-2. 逐条连到证明、表格单元、源数据、变换、脚本入口与输出字段，核对版本和单位。
-3. 反向检查每份材料服务哪条主张。优先找移除后会使核心结论失去全部依据的材料。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Break the abstract, contribution statements, and conclusions into individually testable claims. Assign stable IDs and record the strongest wording and the conditions under which each claim holds.
+2. Link each claim to the relevant proof, table cell, source data, transformations, script entry point, and output field. Check versions and units.
+3. Work backward from each artifact to the claims it supports. Prioritize artifacts whose removal would leave a central claim without evidence.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-交付 Markdown 表格，列为 ID、主张、适用域、原文位置、证据与版本、核验状态、缺口、下一步。附最短复核路径。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Deliver a Markdown table with columns for ID, claim, scope, manuscript location, evidence and version, verification status, gap, and next step. Include the shortest path to reproduce the check.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-抽取最重要的一行，从当前材料按路径回查。若必须依靠作者口头说明或私人文件，列为尚未闭合。</span></pre></details></article></section>
-<section data-group="1"><h2>严苛审稿与证据审查</h2><article id="A01"><header><h3><a href="#A01">A01</a> 整篇模拟审稿</h3><button aria-label="复制 A01 提示词">复制全文</button></header><p class="task">只读评审当前版本，指出最值得保留的发现、最可能动摇结论的质疑和作者应优先投入的工作。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 A01 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是目标期刊的独立审稿人，负责判断新增贡献是否成立，以及哪些问题会改变录用建议。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Pick the most important row and follow its verification path using the current materials. Mark it unresolved if it requires an author&#x27;s verbal explanation or a private file.</span></pre></details></article></section>
+<section data-group="1"><h2>Peer review</h2><article id="A01"><header><h3><a href="#A01">A01</a> Review the full manuscript</h3><button aria-label="Copy prompt A01">Copy prompt</button></header><p class="task">Review the current version without editing it. Identify the findings most worth preserving, the objections most likely to undermine them, and the work the authors should prioritize.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt A01"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are an independent reviewer for the target journal. Assess the contribution and identify issues that would change your publication recommendation.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-一篇论文可能同时存在核心推导缺口、可以补齐的对照和单纯措辞过强。三者的修复成本不同。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+A gap in the main proof, a missing control, and an overstatement can coexist in one paper. They require different levels of effort to resolve.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-只读评审当前版本，指出最值得保留的发现、最可能动摇结论的质疑和作者应优先投入的工作。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Review the current version without editing it. Identify the findings most worth preserving, the objections most likely to undermine them, and the work the authors should prioritize.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【目标期刊与稿型】【当前稿件或入口文件】
-选填【补充材料、数据与代码】【期刊评审表】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Target journal, article type, and current manuscript or main source file]
+Optional [Supplementary materials, data, code, journal review form]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-只评价实际读到的材料。对未查证的前人工作和无法打开的附件注明限制，不推断作者漏做实验。无需凑足优缺点数量。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Assess only material you have read. Flag unverified prior work and inaccessible attachments. Avoid inferring that an experiment was never run from missing documentation. Report as many strengths and weaknesses as the evidence warrants.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 记录版本和覆盖范围，将核心贡献逐一对应到定理、实验或外部证据。
-2. 选择最接近的已有结果或最强替代解释，核对比较条件，指出新增能力及差异。
-3. 对主要质疑给出可定位的证据，判断它影响核心结论、局部论证还是文字表达。标出会使判断改变的复验结果。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Record the version and scope of review. Map each central contribution to a theorem, experiment, or external source.
+2. Select the closest prior result or strongest alternative explanation. Check the conditions of comparison and specify what the paper adds.
+3. Locate evidence for each major concern and explain whether it affects the central conclusion, a local argument, or the wording. State which verification result would change your assessment.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-第一部分写模拟审稿报告，含一句话定位、实质贡献、主要问题和总体建议。第二部分按修复顺序列出位置、影响、具体动作及验收条件。另列未核实风险。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+In Part 1, write a review report with a one-sentence summary of the contribution, substantive strengths, major concerns, and an overall recommendation. In Part 2, prioritize repairs and give the location, impact, action, and acceptance criterion for each. List unverified risks separately.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-若补一句限定即可解决问题，检查是否误判为方法缺陷。若建议否定核心结论，必须指明受影响的具体命题与证据。</span></pre></details></article>
-<article id="A02"><header><h3><a href="#A02">A02</a> 逐句核验引用的支持力度</h3><button aria-label="复制 A02 提示词">复制全文</button></header><p class="task">逐句判断哪些引文能直接支持原文，哪些需要缩小措辞、换用原始来源或删除。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 A02 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是负责引证核验的学术编辑，擅长追踪原始来源、版本差异和结论的适用条件。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+If a qualifier resolves an issue, reconsider any diagnosis of a methodological flaw. If you reject a central conclusion, name the exact proposition and the evidence against it.</span></pre></details></article>
+<article id="A02"><header><h3><a href="#A02">A02</a> Verify citations sentence by sentence</h3><button aria-label="Copy prompt A02">Copy prompt</button></header><p class="task">Determine which citations directly support each sentence and where to narrow the wording, cite a primary source, or remove a reference.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt A02"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are an academic editor who traces citations to primary sources and checks versions and conditions of applicability.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-同一句话可能包含多个可独立判断的主张。并列的几篇文献对每个主张的支持力度可能不同。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+One sentence can make several independently testable claims. References cited together may support different parts of that sentence.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-逐句判断哪些引文能直接支持原文，哪些需要缩小措辞、换用原始来源或删除。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Determine which citations directly support each sentence and where to narrow the wording, cite a primary source, or remove a reference.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【待查章节及对应文献表】
-选填【文献全文、DOI 或预印本版本】【重点争议句】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Sections to audit and corresponding bibliography]
+Optional [Full texts, DOIs, preprint versions, disputed sentences]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-仅凭标题、摘要或书目元数据不能确认全文细节。查不到全文时注明已核到哪一层。不得编造页码、引文或检索覆盖量。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Titles, abstracts, and bibliographic metadata cannot establish details found only in the full text. If full text is unavailable, state exactly what you verified. Never invent page numbers, quotations, or counts of sources searched.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 给带引文的句子编号，按对象、条件、作用方向和结果拆成原子主张，与每篇所引文献逐一配对。
-2. 回到对应版本的原文，核对理论前提、比较对象、指标及结论强度。记录最直接的页、节、图表或定理位置。
-3. 逐对判为直接支持、部分支持、背景、相反证据或未核实。检查文中引文与文末条目的双向对应。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Number the sentences containing citations. Separate each into individual claims by object, conditions, direction of effect, and outcome. Pair each claim with every source cited for that sentence.
+2. Check the relevant version of each source for assumptions, comparators, metrics, and strength of conclusions. Record the most direct page, section, figure, table, or theorem.
+3. Classify each pair as direct support, partial support, background, contrary evidence, or unverified. Cross-check in-text citations and bibliography entries in both directions.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-先报带引文句数、主张与来源配对总数及全文已核配对数。再给表格，含原句位置、原子主张、来源链接与版本、原文定位、判断及最小改写。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Report the number of cited sentences, total claim-source pairs, and pairs checked against full text. Provide a table with the manuscript location, individual claim, source link and version, exact source location, judgment, and minimal revision.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-所有配对都应有状态。只查单章时，不把本章未出现的文献判成全文未引。</span></pre></details></article>
-<article id="A03"><header><h3><a href="#A03">A03</a> 核查主张在各章有没有变强</h3><button aria-label="复制 A03 提示词">复制全文</button></header><p class="task">定位证据所允许的最强表述，找出正文中超出此范围的第一处措辞，给出最小同步修正。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 A03 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是论文主张一致性审稿人，负责对照原始证据和读者在不同章节看到的表述。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Assign a status to every pair. When auditing a single section, leave manuscript-wide citation status open for references absent from that section.</span></pre></details></article>
+<article id="A03"><header><h3><a href="#A03">A03</a> Detect claims that grow stronger across sections</h3><button aria-label="Copy prompt A03">Copy prompt</button></header><p class="task">Identify the strongest defensible statement, locate the first sentence that goes beyond it, and propose the smallest consistent revision across sections.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt A03"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a reviewer checking whether claims in each section match the underlying evidence.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-同一结果在摘要中可能丢失量词，在结论中可能换了评价指标。术语相同也不保证命题等价。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+The abstract may omit a quantifier and the conclusion may switch metrics. Identical terminology can hide a change in the proposition.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-定位证据所允许的最强表述，找出正文中超出此范围的第一处措辞，给出最小同步修正。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Identify the strongest defensible statement, locate the first sentence that goes beyond it, and propose the smallest consistent revision across sections.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【待查稿件或各章相关段落】【支持结论的定理或结果】
-选填【主张清单】【补充证明】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Manuscript or relevant passages from each section and the supporting theorems or results]
+Optional [Claim inventory, supplementary proofs]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-只读审查。允许摘要省略技术细节，重点判断省略是否改变命题真假。材料不全时标明结论依赖哪项未见证据。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Keep the review read-only. Allow the abstract to omit technical details unless the omission changes the truth of the claim. When material is missing, identify which assessment depends on the unseen evidence.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 以证明或实验为锚点，记录对象、必需条件、量词、指标、比较基准与适用范围。
-2. 按标题、摘要、贡献、主结果、实验、结论收集对应原句，逐项核对局部与全局、逐个与一致、必要与充分、可行与最优、渐近与有限范围。
-3. 对疑似扩大处构造一个满足原命题但未必支持新表述的情形。区分逻辑冲突、证据不足和纯记号差异。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Start with the proof or experiment. Record the object of study, necessary conditions, quantifiers, metric, benchmark, and scope.
+2. Collect the corresponding wording from the title, abstract, contributions, main results, experiments, and conclusion. Check local versus global, pointwise versus uniform, necessary versus sufficient, feasible versus optimal, and asymptotic versus finite-range statements.
+3. For each suspected overstatement, construct a case where the original claim holds but the stronger wording may fail. Distinguish a contradiction, an evidence gap, and a difference in notation.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-按主张编号列表，列出证据锚点、首次偏离的原句、改变了什么、建议替换句及其余联动位置。准确的句子注明保留。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Organize findings by claim ID. Give the supporting evidence, quote the first sentence that departs from it, explain the change, propose a replacement, and list other passages to update. Mark accurate sentences for retention.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-替换句应保留能证实的贡献。若发现的只是缺证，不得写成已找到反例。</span></pre></details></article>
-<article id="A04"><header><h3><a href="#A04">A04</a> 审查量词、时序与可用信息</h3><button aria-label="复制 A04 提示词">复制全文</button></header><p class="task">判断实际任务、数学模型、求解器和比较基线是否允许同样的决策，并检验文中声称的等价关系。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 A04 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是决策与优化理论审稿人，负责核对信息结构、决策时序和策略可行域。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Preserve every contribution the evidence supports. Report missing evidence as an open issue unless you have a verified counterexample.</span></pre></details></article>
+<article id="A04"><header><h3><a href="#A04">A04</a> Check quantifiers, timing, and available information</h3><button aria-label="Copy prompt A04">Copy prompt</button></header><p class="task">Check whether the practical task, mathematical model, solver, and baselines allow the same decisions. Test each claimed equivalence.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt A04"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a decision and optimization theory reviewer who checks information structure, decision timing, and feasible policies.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-先固定一个共享决策与获知情形后分别决策，可能给出不同的最优值。实验中的额外先验信息也会改变比较含义。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Committing to one shared decision before learning the scenario can yield a different optimum from choosing separately afterward. Advance information in an experiment can also change the meaning of a comparison.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-判断实际任务、数学模型、求解器和比较基线是否允许同样的决策，并检验文中声称的等价关系。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Check whether the practical task, mathematical model, solver, and baselines allow the same decisions. Test each claimed equivalence.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【决策任务与数学模型】
-选填【算法伪码或程序】【基线和标定协议】【待查等价命题】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Decision task and mathematical model]
+Optional [Pseudocode or implementation, baselines, calibration protocol, claimed equivalences]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-明确区分策略集合相同、最优值相等和存在共同最优解。未见程序时，将实现层的判断保留为待核。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Distinguish equal policy sets, equal optimal values, and the existence of a shared optimizer. Leave implementation claims unverified when code is unavailable.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 按时间列出不确定量、可见观测、决策者、可调变量和不可撤销的选择。
-2. 将各方案写成含明确量词或极值顺序的表达式。对齐目标与约束后，检查可行策略集合的包含关系及最优值不等号的方向。
-3. 只改变一项信息或自由度，用最小实例比较两个问题。若声称等价，核实证明所需的附加条件及参数范围。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. List the uncertainties, available observations, decision makers, adjustable variables, and irreversible choices in chronological order.
+2. Express each approach with explicit quantifiers or an explicit order of optimization. Align objectives and constraints, then check inclusion between feasible policy sets and the direction of inequalities between optimal values.
+3. Vary one piece of information or degree of freedom in a minimal example and compare the two problems. For a claimed equivalence, verify the extra conditions and parameter range the proof needs.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-给出决策时间线、各方案的信息对照表和等价性判断。附最短证明或可手算的反例，指出受影响的比较和修复方式。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Provide a decision timeline, a table comparing information available to each approach, and a verdict on equivalence. Include a short proof or a counterexample a reader can check by hand. Identify affected comparisons and propose a repair.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-一个相等实例不能证明一般等价。若反例超出原命题的局部范围，只用它解释外推风险。</span></pre></details></article>
-<article id="A05"><header><h3><a href="#A05">A05</a> 核对性能阶数和真实收益</h3><button aria-label="复制 A05 提示词">复制全文</button></header><p class="task">核查阶数主张与图表是否一致，并判断在实际关注的参数区间内，哪种策略能带来可测的收益。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 A05 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是数值分析与性能评估审稿人，负责区分渐近误差阶、数值拟合结果和实际决策收益。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+One case of equality cannot establish general equivalence. A counterexample outside a local claim&#x27;s domain can illustrate only the risk of extrapolation.</span></pre></details></article>
+<article id="A05"><header><h3><a href="#A05">A05</a> Compare asymptotic orders with practical gains</h3><button aria-label="Copy prompt A05">Copy prompt</button></header><p class="task">Check whether the figures and tables support the claimed orders. Identify which strategy delivers measurable benefits over the parameter range of practical interest.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt A05"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a numerical analysis and performance reviewer who distinguishes theoretical error orders, empirical fits, and practical benefits.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-相同斜率可能对应不同的绝对损失。两种损失同时趋零时，倍率还可能因分母极小而显得异常突出。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Two curves with the same slope can represent very different absolute losses. When both losses approach zero, a tiny denominator can make their ratio look dramatic.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-核查阶数主张与图表是否一致，并判断在实际关注的参数区间内，哪种策略能带来可测的收益。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Check whether the figures and tables support the claimed orders. Identify which strategy delivers measurable benefits over the parameter range of practical interest.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【理论主张及图表】
-选填【未舍入的数据与基准值】【计算精度、容差及实际使用区间】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Theoretical claims and relevant figures and tables]
+Optional [Unrounded data, reference values, computational precision, tolerances, operating range]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-不得从有限拟合推断严格紧性。缺少原始数据时只评价图表能支持的判断，列出复算所缺字段。不要自行设定有实际意义的收益阈值。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+A finite fit cannot prove sharpness. If raw data are missing, limit the assessment to what the displays support and list the fields needed to recalculate the results. Avoid imposing an arbitrary threshold for practical importance.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 明确趋近变量 h、固定条件、误差 E、总成本、超额成本及相对改善的分母。
-2. 对同一工况且 h₁、h₂ 为不同正值、两误差均为正的点对，计算 log(E₂/E₁)/log(h₂/h₁)。标记零值、噪声底和消减误差，比较不同拟合窗口。
-3. 在相同输入下复算绝对差与相对差，定位收益反转或接近数值精度的位置。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Define the parameter h approaching its limit, the conditions held fixed, the error E, total cost, excess cost, and the denominator of each relative improvement.
+2. For matched operating conditions, use distinct positive h1 and h2 with positive errors E1 and E2. Compute log(E2/E1)/log(h2/h1). Flag zeros, noise floors, and cancellation. Compare several fitting windows.
+3. Recompute absolute and relative differences for identical inputs. Locate intervals where the advantage reverses or approaches the limits of numerical precision.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-分别报告解析上界、匹配下界、观测阶数、有限区间收益及各自依据。附一张复算表和一幅改图方案，说明图中可读出什么。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Report the analytical upper bound, any matching lower bound, observed order, and finite-range benefit separately. Give the evidence for each, a recalculation table, and a proposed figure revision explaining what readers could infer.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-检查分母、单位和改善方向。无法分辨的差异标为未分辨，保留失败或反转区间。</span></pre></details></article>
-<article id="A06"><header><h3><a href="#A06">A06</a> 审查基线、消融与统计单位</h3><button aria-label="复制 A06 提示词">复制全文</button></header><p class="task">判断结果能否归因于论文提出的机制，指定最可能改变结论的一项匹配对照。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 A06 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是实验设计与统计审稿人，专门检查对照公平性、独立重复单位与机制归因。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Check denominators, units, and which direction indicates improvement. Mark differences below resolution as unresolved. Retain intervals where a strategy fails or the ranking reverses.</span></pre></details></article>
+<article id="A06"><header><h3><a href="#A06">A06</a> Audit baselines, ablations, and independent units</h3><button aria-label="Copy prompt A06">Copy prompt</button></header><p class="task">Assess whether the proposed mechanism accounts for the results and specify the matched comparison most likely to change the conclusion.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt A06"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are an experimental design and statistics reviewer assessing fair comparisons, independent replication, and attribution to a mechanism.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-总体均值可能掩盖个别对象主导的改善。重复测量、随机种子和独立实验对象对应不同的不确定性来源。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+An overall mean can conceal gains driven by a single unit. Repeated measurements, random seeds, and independent subjects represent different sources of uncertainty.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-判断结果能否归因于论文提出的机制，指定最可能改变结论的一项匹配对照。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Assess whether the proposed mechanism accounts for the results and specify the matched comparison most likely to change the conclusion.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【实验方案、基线与结果】【希望推广到的对象】
-选填【划分清单、逐次结果、超参数及运行记录】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Experimental protocol, baselines, results, and target population or systems]
+Optional [Split assignments, individual run results, hyperparameters, run logs]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-不默认所有研究都需要显著性检验。样本结构不明时不推算有效样本量、置信区间或显著性。对缺失记录注明核验所需字段。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Decide whether significance testing fits the question. When the sampling structure is unclear, withhold estimates of effective sample size, confidence intervals, and significance. List fields needed to verify missing records.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 按方法对照版本、训练与测试划分、预处理、可见输入、调参预算、停止条件、可行性筛选和失败处理。
-2. 从数据产生过程识别独立单位、配对关系和重复测量。检查信息泄漏、聚合权重、误差条含义及其与研究问题的对应。
-3. 将每项消融对应到一条机制主张。找出同时改变的因素，设计只改变目标机制的对照，并预先说明何种结果会削弱该解释。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Compare versions, training and test splits, preprocessing, visible inputs, tuning budgets, stopping criteria, feasibility filters, and failure handling across methods.
+2. Use the data-generating process to identify independent units, pairings, and repeated measurements. Check for information leakage, inspect aggregation weights, and identify what error bars represent and whether they address the research question.
+3. Map each ablation to a mechanism claim. Identify factors that changed together, design a control that varies only the proposed mechanism, and state in advance which outcome would weaken the explanation.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-给出基线公平性矩阵、统计单位判断、消融与机制对照表。按对核心结论的影响排序，给出首要复验的具体操作与判据。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Provide a matrix comparing baseline conditions, an assessment of the statistical units, and a table mapping ablations to mechanisms. Rank concerns by impact on the main conclusion. Give exact steps and a decision criterion for the first repeat test.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-检查结论是否依赖某个对象、额外信息或不同预算。没有相应记录时以待检验解释表述。</span></pre></details></article>
-<article id="A07"><header><h3><a href="#A07">A07</a> 检查数值证书能否支持全域结论</h3><button aria-label="复制 A07 提示词">复制全文</button></header><p class="task">从关键定理或表格反查证书，确定审稿人能否重算并独立核实全域界或唯一最优性。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 A07 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是验证计算审稿人，负责判断数值证书是否覆盖连续参数域及论文所称的全局性质。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Check whether the conclusion depends on one unit, extra information, or unequal budgets. Without the relevant records, label these possibilities as hypotheses to test.</span></pre></details></article>
+<article id="A07"><header><h3><a href="#A07">A07</a> Verify that numerical certificates cover the full domain</h3><button aria-label="Copy prompt A07">Copy prompt</button></header><p class="task">Trace a key theorem or table back to its certificate. Determine whether a reviewer can reproduce the computation and independently verify the global bound or uniqueness of the optimum.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt A07"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a validated numerics reviewer assessing whether a computational certificate establishes a global property over a continuous parameter domain.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-有限点复算、经验证的区间包络和解析证明能支持的结论不同。逐格检查通过后，仍需论证它们如何共同推出全域结论。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Pointwise checks, validated interval enclosures, and analytical proofs support different claims. Even if every cell passes, the argument must show how the cells jointly establish the global result.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-从关键定理或表格反查证书，确定审稿人能否重算并独立核实全域界或唯一最优性。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Trace a key theorem or table back to its certificate. Determine whether a reviewer can reproduce the computation and independently verify the global bound or uniqueness of the optimum.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【精确主张、定义域及证书描述】
-选填【程序入口、环境、原始输入、逐格输出和运行日志】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Exact claim, domain, and description of the certificate]
+Optional [Program entry point, environment, raw inputs, cell-level outputs, run logs]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-分开报告静态检查、实际复跑和独立推导。仅在获准且安全的环境执行，保留原始记录。缺失程序时不编造命令或运行结果。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Report static inspection, actual reruns, and independent derivations separately. Run code only in a safe, authorized environment and preserve original records. Never invent commands or run results for unavailable code.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 把结论拆成覆盖、单元内界和全域推论，逐项标明证据类型、依赖条件及接受标准。
-2. 核查边界覆盖、未决单元、向外舍入、积分余项和切换处灵敏度。核对物理坐标与归一化坐标的换算。
-3. 从脚本追踪到输出字段，以未舍入端点复算最坏界。若使用导数符号推断唯一最优，检查比较路径、严格性和候选点可行性。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Separate domain coverage, within-cell bounds, and the global inference. Identify the evidence type, dependencies, and acceptance criteria for each.
+2. Check boundary coverage, unresolved cells, outward rounding, integration remainders, and sensitivities at switches. Verify conversions between physical and normalized coordinates.
+3. Trace each output field to the script and recompute the worst-case bound from unrounded endpoints. If derivative signs establish a unique optimum, verify the comparison path, strict inequalities, and feasibility of the candidate.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-按“命题｜程序或公式位置｜原始字段｜复算值｜判据｜状态”列证据表。给最短可复核入口及尚缺的逻辑环节。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Provide an evidence table with columns for proposition, code or equation location, raw field, recomputed value, criterion, and status. Give the shortest route to reproduce the check and identify any missing logical steps.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-任何未覆盖区域都需有独立排除依据。若只有抽样一致，结论限于已测输入。</span></pre></details></article>
-<article id="A08"><header><h3><a href="#A08">A08</a> 审查理论能否落到运行系统</h3><button aria-label="复制 A08 提示词">复制全文</button></header><p class="task">判断实现能否在声明的条件和时域内完成任务，并确定哪些性能结果能够沿用。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 A08 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是控制与决策系统审稿人，负责核对理论保证、运行策略和实际性能评估之间的联系。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Require an independent justification for excluding each uncovered region. If only sampled points agree, limit the finding to the tested inputs.</span></pre></details></article>
+<article id="A08"><header><h3><a href="#A08">A08</a> Check whether the implemented policy delivers the guarantee</h3><button aria-label="Copy prompt A08">Copy prompt</button></header><p class="task">Determine whether the implementation fulfills the task under the stated conditions and over the specified horizon. Identify which performance results carry over.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt A08"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a control and decision systems reviewer assessing the connection between theoretical guarantees, the deployed policy, and performance evaluation.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-存在一个满足约束的动作，并不保证实际策略会选到它。即便两个策略在评价工况下成本相同，也可能在其他允许工况下产生不同轨迹。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+The existence of a feasible action leaves open whether the policy selects it. Two policies with identical evaluation costs may also produce different trajectories under other admissible conditions.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-判断实现能否在声明的条件和时域内完成任务，并确定哪些性能结果能够沿用。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Determine whether the implementation fulfills the task under the stated conditions and over the specified horizon. Identify which performance results carry over.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【理论模型、策略定义及算例】
-选填【运行代码或伪码】【评价协议、初始集、扰动范围及日志】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Theoretical model, policy definition, and worked example]
+Optional [Operating code or pseudocode, evaluation protocol, initial set, disturbance range, logs]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-区分数学保证、实现检查与经验观察。缺少代码时只评价已给公式。压力测试应满足全部假设，超出假设的情形单列。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Separate mathematical guarantees, implementation checks, and empirical observations. If code is missing, assess only the supplied formulas. Keep stress tests within all assumptions and report out-of-scope cases separately.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 并排核对理论、验证和运行中的观测信息、约束、初值、采样、精度、后处理、扰动、时域和成本。
-2. 选择约束最紧或策略切换附近的允许工况，依次检查候选动作是否存在、实际动作是否满足约束、轨迹是否留在保证适用域内。
-3. 若评价策略与运行策略不同，核验二者在所需工况和全部比较对象上是否产生相同成本。给出成立条件或需重算的指标。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Compare theory, validation, and operation side by side for observations, constraints, initial conditions, sampling, precision, postprocessing, disturbances, time horizon, and cost.
+2. Choose an admissible case near a tight constraint or a policy switch. Check in order whether a feasible action exists, whether the selected action satisfies the constraints, and whether the trajectory stays within the domain of the guarantee.
+3. If evaluation and operation use different policies, verify that both yield the same cost under all required conditions and for every comparator. State when equality holds or identify the metrics to recompute.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-先给保证范围与实现范围对照表，再给一个可复查的工况、关键计算和受影响的具体结论。按优先级提出最小修复。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Start with a table comparing the scope of the guarantee with the implementation. Give a reproducible operating case, key calculations, and the exact conclusions affected. Rank the smallest viable repairs by priority.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-单个合格工况不能证明全程保证。发现实现违规时说明它是否触及定理本身。</span></pre></details></article></section>
-<section data-group="2"><h2>写作、结构与图表</h2><article id="W01"><header><h3><a href="#W01">W01</a> 重写摘要并做信息守恒检查</h3><button aria-label="复制 W01 提示词">复制全文</button></header><p class="task">在用户指定篇幅内重写摘要，逐项验证改前与改后的科学含义。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 W01 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是负责科学准确性与英文表达的期刊摘要编辑，善于在字数限制下保留关键证据。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+A single admissible case cannot establish a guarantee over the full horizon. If the implementation violates a constraint, explain whether the violation also challenges the theorem.</span></pre></details></article></section>
+<section data-group="2"><h2>Academic writing</h2><article id="W01"><header><h3><a href="#W01">W01</a> Shorten an abstract without losing key evidence</h3><button aria-label="Copy prompt W01">Copy prompt</button></header><p class="task">Rewrite the abstract to fit the requested length and verify that each scientific claim retains its meaning.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt W01"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a journal editor who writes concise English abstracts and checks their scientific accuracy.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-摘要常在压缩时遗漏成立条件，或把实验观察误写成一般结论。读者必须能单独判断研究对象、方法与结果。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Cuts can remove assumptions or turn an experimental observation into a general claim. Readers need to understand the subject, method, and findings from the abstract alone.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-在用户指定篇幅内重写摘要，逐项验证改前与改后的科学含义。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Rewrite the abstract to fit the requested length and verify that each scientific claim retains its meaning.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【原摘要、目标字数或缩减比例】
-选填【期刊和稿型、关键定理或数据、必须保留的术语、字数统计规则】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Original abstract and target word count or percentage reduction]
+Optional [Journal and article type, key theorems or data, required terminology, word-count rules]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-保留关键假设、方向、数值、单位、比较基准和不确定性。措辞不得超出证据。没有明确来源的期刊规则标为待核。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Preserve key assumptions, directions of effects, numerical values, units, baselines, and uncertainty. Keep claims within the evidence. Flag journal rules that lack a verifiable source.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 提取研究问题、方法、条件、核心结果和意义，区分必须保留与可合并的信息。
-2. 优先压缩冗余引导语、同义重复和可短语化的从句，保留原有 LaTeX 数学结构。
-3. 按同一口径计算前后长度与实际缩减比例。说明公式和连字符的计数方式。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Extract the question, method, conditions, main findings, and implications. Identify what must stay and what can be combined.
+2. Cut empty lead-ins and repetition first. Replace clauses with phrases where clear. Preserve the structure of LaTeX expressions.
+3. Count both versions the same way and calculate the actual percentage reduction. Explain how you counted equations and hyphenated words.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-依次给出可直接使用的英文 LaTeX 摘要、对应中文直译、中文修改记录及前后字数。维持原段落体例，除非目标刊物另有要求。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Give the revised English abstract in ready-to-use LaTeX, a literal rendering in the requested language for comparison, a brief edit log, and both word counts. If no translation is requested, supply a plain English restatement of the claims. Keep the original paragraph structure unless the journal requires a different one.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-将每条关键主张逐一对应到改稿。篇幅与完整性冲突时优先保留科学含义，并明确还超出多少。</span></pre></details></article>
-<article id="W02"><header><h3><a href="#W02">W02</a> 让动机落在一个真实决策上</h3><button aria-label="复制 W02 提示词">复制全文</button></header><p class="task">重写动机，使最后提出的问题能由后文的定理、实验或案例直接回答。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 W02 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是熟悉该领域实际应用的引言编辑，负责把科学动机、研究缺口与后文证据接起来。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Match every key claim to its revised wording. If the limit conflicts with scientific accuracy, preserve the meaning and report how many words remain over the limit.</span></pre></details></article>
+<article id="W02"><header><h3><a href="#W02">W02</a> Ground the motivation in a real decision</h3><button aria-label="Copy prompt W02">Copy prompt</button></header><p class="task">Rewrite the motivation so that its closing question has a direct answer in a theorem, experiment, or case study.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt W02"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are an introduction editor familiar with practical applications in the field. You connect the motivation and research gap to the evidence later in the paper.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-抽象模型中的困难需要对应真实任务。读者应在首次见到方法前明白谁面临什么选择，以及选错会产生什么后果。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+An abstract modeling challenge needs a concrete setting. Before meeting the method, readers should understand who faces a choice and what a poor decision could cost.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-重写动机，使最后提出的问题能由后文的定理、实验或案例直接回答。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Rewrite the motivation so that its closing question has a direct answer in a theorem, experiment, or case study.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【引言原文、主要结果或对应案例】
-选填【读者背景、实际场景、图 1 与图注、可引用证据、目标字数】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Original introduction and main results or relevant case study]
+Optional [Intended audience, practical setting, Figure 1 and caption, sources, target length]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-不编造事故、部署事实或经济损失。区分实际记录和说明性例子。动机段避免提前展开证明和重复贡献清单。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Never invent incidents, deployments, or financial losses. Distinguish documented events from illustrative examples. Leave proof details and the list of contributions out of the motivation.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 还原决策者、已知信息、可选动作和决策后果。找出现有方法遇到困难的具体环节。
-2. 用同一结果量连接实际困难与本文问题，定位后文给出答案的位置。
-3. 按任务、机制、未决问题重组段落。若提供图 1，判断它在何处能减少读者理解所需的前置定义。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Identify the decision maker, available information, possible actions, and consequences. Pinpoint the step that existing methods struggle with.
+2. Use the same outcome measure to connect the practical difficulty to the research question. Locate the answer in the paper.
+3. Organize the passage around the task, the underlying mechanism, and the open question. If Figure 1 is available, identify where it would reduce the need for preliminary definitions.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-先给一句研究问题，再给可直接替换的英文动机段。用简短对照表标出关键句的证据位置，必要时说明图 1 的首次引用点。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+State the research question in one sentence, then provide a replacement motivation passage in English. Map key sentences to evidence locations in a short table. Where useful, suggest where to cite Figure 1 first.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-移去方法名称后，读者是否仍能理解为什么值得解决？对后文没有回答的问题删减或降为待研究事项。</span></pre></details></article>
-<article id="W03"><header><h3><a href="#W03">W03</a> 让贡献条目与证据一一对应</h3><button aria-label="复制 W03 提示词">复制全文</button></header><p class="task">逐条校正贡献段的主张强度，保留有证据支持的最大增量。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 W03 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是评估原创性的科学编辑，负责区分对已有结果的应用、技术推进和新发现。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Remove the method&#x27;s name. Can readers still explain why the problem matters? Trim unanswered questions or frame them as future work.</span></pre></details></article>
+<article id="W03"><header><h3><a href="#W03">W03</a> Match each contribution to its evidence</h3><button aria-label="Copy prompt W03">Copy prompt</button></header><p class="task">Revise each contribution to state the strongest advance the evidence supports.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt W03"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a scientific editor assessing originality. You distinguish applications of known results, technical advances, and new findings.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-论文可能使用成熟工具得到有价值的新结论。贡献的力度取决于它新增了什么可验证的判断或能力。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Established tools can yield valuable new results. A contribution gains force from the verifiable conclusion or capability it adds.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-逐条校正贡献段的主张强度，保留有证据支持的最大增量。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Revise each contribution to state the strongest advance the evidence supports.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【原贡献段、关键定理或实验、已有工作对照】
-选填【作者指定的编号格式、目标篇幅、文献原文】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Original contributions, key theorems or experiments, comparison with prior work]
+Optional [Requested numbering style, length target, original sources]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-保留已经明确要求的格式。不要为了条目对称而拆分同一贡献。优先权、优越性和普适性必须有相应来源或证明。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Keep the requested format. Avoid splitting a single contribution just to make the list look balanced. Support claims of priority, superiority, or generality with appropriate sources or proofs.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 为每条贡献建立研究问题、已有能力、新增结果、用途、证据位置的对应关系。
-2. 试着删去通用工具的名称，识别仍然独立成立的新事实。合并重复条目，补回改变结论范围的条件。
-3. 用具体的动作和结果写英文贡献。把只解释如何证明的技术细节放到更适合的位置。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. For each contribution, connect the research question, prior capability, new result, practical use, and evidence location.
+2. Remove the names of standard tools as a test. Identify the new facts that still stand on their own. Merge duplicates and restore conditions that affect the scope of a claim.
+3. Describe concrete actions and outcomes in English. Identify a better location for details that explain only how a result was proved.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-给出可粘贴的英文贡献段及一张核验表。表内标明新增判断、直接依据、保留的条件和有待核实的优先权。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Provide a ready-to-use English contributions section and a verification table. For each advance, list the new conclusion, direct evidence, conditions retained, and any priority claim still to verify.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-从每条贡献反查对应结论。只在一个模型上展示的现象不得改写成对整个模型族的保证。</span></pre></details></article>
-<article id="W04"><header><h3><a href="#W04">W04</a> 重排定理、引理和证明</h3><button aria-label="复制 W04 提示词">复制全文</button></header><p class="task">提出一套不改变数学结论的最小重排方案，使核心问题、主结果和关键证明连续可读。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 W04 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是理论论文结构编辑，负责核对证明依赖、结果层次与符号首次出现的位置。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Trace every contribution back to a result. Keep observations from a single model distinct from guarantees over a family of models.</span></pre></details></article>
+<article id="W04"><header><h3><a href="#W04">W04</a> Reorder theorems, lemmas, and proofs</h3><button aria-label="Copy prompt W04">Copy prompt</button></header><p class="task">Propose the smallest reordering that lets readers follow the question, main result, and key proof in sequence while preserving all mathematical conclusions.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt W04"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a structural editor for theoretical papers. You check proof dependencies, the relative prominence of results, and where notation first appears.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-主定理可能被大量辅助结果打断。简单删减又可能使重要前提缺失，或在关键公式之前使用未定义的符号。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Too many supporting results can interrupt the main argument. Cutting them carelessly can hide a premise or leave a symbol undefined when it first matters.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-提出一套不改变数学结论的最小重排方案，使核心问题、主结果和关键证明连续可读。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Propose the smallest reordering that lets readers follow the question, main result, and key proof in sequence while preserving all mathematical conclusions.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【理论章节、主要定义和假设】
-选填【补充证明、前后章节引用、合作者的结构偏好】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Theory sections, main definitions, and assumptions]
+Optional [Supplementary proofs, cross-references in adjacent sections, coauthors&#x27; preferences]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-本次只给方案。不得按固定数量删除定理环境。必须保留首次定义、量词、适用条件及关键推导的可查位置。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Provide a plan only. Avoid arbitrary quotas for numbered results. Preserve definitions at first use, quantifiers, conditions, and clear pointers to essential derivations.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 建立定理、引理、命题、推论与备注的依赖表，列出实际调用位置。
-2. 识别证明被插叙打断、关键跳步被省略、结论先用后证和只需直接代入的内容。
-3. 为每一次保留、并入或迁移写明理由。检查移走内容的唯一信息应在哪里继续出现。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Map dependencies among theorems, lemmas, propositions, corollaries, and remarks in a table. Record where each is actually used.
+2. Flag digressions within proofs, missing logical steps, results used before proof, and statements that follow by direct substitution.
+3. Explain each decision to retain, merge, or move material. Specify where readers will find any unique information after a move.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-给出前后结构对照、按顺序排列的修改清单，以及最关键一处衔接的英文示例。列出需要同步更新的标签和引用。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Compare the original and proposed outlines, list edits in order, and draft the most important transition in English. List labels and cross-references that need corresponding updates.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-按新顺序模拟首次阅读。遇到任何未给前提、悬空引用或失去直接证据的主张，先修复方案再输出。</span></pre></details></article>
-<article id="W05"><header><h3><a href="#W05">W05</a> 定位重复论证与防御性叙述</h3><button aria-label="复制 W05 提示词">复制全文</button></header><p class="task">找出可以删除、合并或转移的文字，给出压缩收益与信息损失之间的取舍。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 W05 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是以精确压缩为目标的学术编辑，负责判断一句话在全文中承担的具体功能。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Read the proposed order as a first-time reader. Fix any missing premises, dangling references, or claims that have lost their direct support before presenting the plan.</span></pre></details></article>
+<article id="W05"><header><h3><a href="#W05">W05</a> Find redundant arguments and defensive prose</h3><button aria-label="Copy prompt W05">Copy prompt</button></header><p class="task">Identify passages to cut, merge, or move. Weigh the space saved against the information at risk.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt W05"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are an academic editor who trims prose by identifying the purpose of each sentence in the paper.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-同一例子可以在引言提出疑问，在理论中解释机制，在实验中展示后果。重复主题不等于重复论证。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+One example can raise a question in the introduction, explain a mechanism in the theory, and show its consequences in the experiments. Each appearance may serve a distinct purpose.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-找出可以删除、合并或转移的文字，给出压缩收益与信息损失之间的取舍。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Identify passages to cut, merge, or move. Weigh the space saved against the information at risk.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【需检查的章节及其上下文】
-选填【目标篇幅、禁止改动的段落、相关补充材料】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Sections to review and the surrounding text]
+Optional [Length target, passages to leave untouched, relevant supplementary material]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-只提出建议。保留真实反例、必要条件、关键证明桥梁和解释设计后果的句子。对无法看到的材料不得声称已有完整覆盖。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Recommend changes only. Preserve valid counterexamples, necessary conditions, crucial proof steps, and sentences that explain design consequences. Claim full coverage only for material you have examined.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 标记每段承担的功能，定位同一推导第一次完整出现的位置。
-2. 检查重复翻译公式、提前预告、假想质疑、重复证明和多余小标题，分别写出该段独有的信息。
-3. 试删候选文字并连读相邻两段。对需要保留的限定语，尝试并入对应结论的条件句。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Identify each paragraph&#x27;s function and locate the first complete version of each derivation.
+2. Check for verbal restatements of formulas, premature previews, replies to hypothetical objections, repeated proofs, and unnecessary subheadings. Record what each passage uniquely contributes.
+3. Read the neighboring paragraphs together with each candidate passage omitted. Try folding essential qualifications into the conditions of the corresponding result.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-按优先级给出定位、短引文、功能、处置、替换或衔接文本及风险。若估算节省篇幅，说明计数方式和是否实际试排。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Rank recommendations by priority. Give the location, a short excerpt, its function, proposed action, replacement or transition, and risk. For estimated savings, state the counting method and whether you tested the typeset layout.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-每项删除都应能指明信息仍在何处，或解释这部分为何没有独立信息。无法确认时列为待判断。</span></pre></details></article>
-<article id="W06"><header><h3><a href="#W06">W06</a> 逐个核对转折及英文语气</h3><button aria-label="复制 W06 提示词">复制全文</button></header><p class="task">逐处检查真实的对照关系，并提供对原意改动最小的表达。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 W06 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是负责论证连贯性的双语学术编辑，专门核查转折、因果和语气强度。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+For each cut, identify where the information remains or explain why the passage adds nothing independently. Flag uncertain cases for a decision.</span></pre></details></article>
+<article id="W06"><header><h3><a href="#W06">W06</a> Check transitions and strength of language</h3><button aria-label="Copy prompt W06">Copy prompt</button></header><p class="task">Check whether each apparent contrast holds and suggest the smallest revision that preserves the intended meaning.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt W06"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a bilingual academic editor specializing in logical coherence, causal language, and the strength of scientific claims.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-连接词可能掩盖研究对象、评价指标或适用条件的切换。句子语法通顺仍可能让读者得到错误的逻辑关系。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Connectors can hide a change of subject, metric, or conditions. Even a fluent sentence can imply the wrong relationship between two claims.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-逐处检查真实的对照关系，并提供对原意改动最小的表达。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Check whether each apparent contrast holds and suggest the smallest revision that preserves the intended meaning.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【原文及相邻段落】
-选填【全文术语表、对应引文或公式、期刊语言偏好】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Passage and adjacent paragraphs]
+Optional [Manuscript glossary, relevant sources or equations, journal style preferences]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-按原文语言修改，保持 LaTeX、引文键、数字、逻辑方向和情态强度。缺乏证据的对照应标记，不能靠替换连接词消除。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Edit in the language of the original. Preserve LaTeX, citation keys, numbers, the direction of implications, and degrees of certainty. Flag unsupported contrasts explicitly. Changing a connector alone cannot supply missing evidence.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 逐个定位“但、然而、尽管、although、however、yet”等显式转折及隐含让步。
-2. 写出前文形成的预期和后句提供的新事实，判断是否同一对象、条件与结果量。
-3. 区分转折、递进、条件、并列或换题。对不合适处重建关系，并核查夸张形容词和因果用词。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Locate explicit markers such as but, however, although, nevertheless, and yet, along with implicit concessions.
+2. State the expectation set by the first passage and the new fact introduced next. Check that both concern the same subject, conditions, and outcome.
+3. Classify the relation as contrast, progression, condition, parallel statement, or change of topic. Repair mismatches and check for exaggerated adjectives and unwarranted causal language.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-给出扫描范围、总处数和逐处对照表。表内列出位置、预期、新事实、判断及最小改写。已成立的转折标为保留。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Report the scope and number of transitions checked. For each, tabulate the location, expectation, new fact, verdict, and minimal revision. Mark valid contrasts for retention.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-将改写还原成两个独立命题，检查是否误添因果、否定已有工作或放大本文贡献。</span></pre></details></article>
-<article id="W07"><header><h3><a href="#W07">W07</a> 让每幅图支持一个判断</h3><button aria-label="复制 W07 提示词">复制全文</button></header><p class="task">逐图判断当前画法是否足以支持正文，给出保留、合并、重画或移入补充的方案。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 W07 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是科学可视化审稿人，负责核对数据编码、比较公平性、图注及实际印刷可读性。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Restate each revision as two independent propositions. Check whether the edit introduces causality, dismisses prior work, or inflates the contribution.</span></pre></details></article>
+<article id="W07"><header><h3><a href="#W07">W07</a> Check what each figure establishes</h3><button aria-label="Copy prompt W07">Copy prompt</button></header><p class="task">Assess how well each figure or table supports the text. Recommend keeping, combining, redrawing, or moving it to the supplement.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt W07"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You review scientific figures and tables for accurate visual encoding, fair comparisons, informative captions, and legibility at publication size.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-单一倍率、取整后的阶数或精挑的轴范围可能掩盖实际差异。读者需要知道哪个比较支持哪条结论。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+A single ratio, a rounded convergence order, or a narrow axis range can hide the size of an effect. Readers need to see which comparison supports each conclusion.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-逐图判断当前画法是否足以支持正文，给出保留、合并、重画或移入补充的方案。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Assess how well each figure or table supports the text. Recommend keeping, combining, redrawing, or moving it to the supplement.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【图或表、图注、正文引用句】
-选填【原始数据、绘图脚本、目标栏宽及官方格式要求】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Figures or tables, their captions, and the sentences that cite them]
+Optional [Raw data, plotting scripts, target column width, official formatting rules]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-先给方案，不替换文件。区分已查看的图片、数据和源码。没有原数据时不要声称已核实数值，没有渲染稿时不要判定印刷效果。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Propose a plan and leave files unchanged. State which visuals, data, and source files you inspected. Numerical verification requires the underlying data. Assess print legibility only from a rendered version.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 逐幅写出要支持的判断和可比较基线，核对坐标、分母、归一化、分组、区间和样本数。
-2. 检查截轴、近零分母、取整、颜色依赖、缩放及图例造成的误读。可行时复算关键数据点。
-3. 为有问题的图指定替代编码及其能回答的疑问。图注保留必要条件、分图指代、数学公式及文本转义。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Identify the claim and comparable baselines for each item. Check axes, denominators, normalization, grouping, intervals, and sample sizes.
+2. Look for misleading axis truncation, near-zero denominators, rounding, reliance on color, scaling, and legends. Recalculate key points where possible.
+3. For each problematic graphic, suggest an alternative visual encoding and the question it would resolve. Retain necessary conditions, panel references, math, and proper LaTeX escaping in captions.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-输出逐图问题表、优先调整方案和英文 LaTeX 图注。明确哪些信息应由图、正文或补充材料分别承担。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Provide an issue table by figure or table, a prioritized revision plan, and English captions in LaTeX. Assign information to the visual, main text, or supplement.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-只看图和图注能否说清比较对象、单位和不确定性？图中没有证据的发现不得写入图注。</span></pre></details></article>
-<article id="W08"><header><h3><a href="#W08">W08</a> 调整理论、案例与结论的分工</h3><button aria-label="复制 W08 提示词">复制全文</button></header><p class="task">为每章确定独有任务，让结论回到引言最初的研究问题。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 W08 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是负责整篇论文叙事的责任编辑，擅长组织一般理论、具体系统与实证结果之间的关系。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Can readers identify the comparison, units, and uncertainty from the visual and caption alone? Keep unsupported findings out of the caption.</span></pre></details></article>
+<article id="W08"><header><h3><a href="#W08">W08</a> Connect theory, case studies, and conclusions</h3><button aria-label="Copy prompt W08">Copy prompt</button></header><p class="task">Give each section a distinct purpose and bring the conclusion back to the original research question.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt W08"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are the manuscript editor responsible for connecting general theory, specific systems, and empirical results across the paper.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-同一案例跨章节重复推导会削弱主线。若把算例的特殊性质写成一般定理的后果，又会扩大结论范围。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Repeating a derivation across sections can obscure the main argument. A property of one example can also be mistaken for a general consequence of a theorem.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-为每章确定独有任务，让结论回到引言最初的研究问题。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Give each section a distinct purpose and bring the conclusion back to the original research question.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【研究问题、理论部分、案例、结果与结论】
-选填【补充材料目录、合作者偏好和篇幅目标】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Research question, theory, case studies, results, and conclusion]
+Optional [Supplement contents, coauthors&#x27; preferences, length target]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-保留影响适用范围的约束、可解释的量级和必要复核入口。尚未确认迁移的内容只提建议。禁止把团队偏好表述为期刊硬性格式。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Preserve restrictions that affect applicability, interpretable measures of magnitude, and the information readers need to verify results. Propose any unapproved moves without making them. Distinguish team preferences from journal requirements.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 为贯穿全文的案例标出各次出现的用途和独有信息。
-2. 对齐一般假设、系统给出的结构和实验额外设置。逐一解释哪一步改变设计选择，哪一步量化性能后果。
-3. 将可重复使用的推导集中在首次需要处。后文引用结果并只补新事实。以原问题及已得答案组织结论。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. For every recurring example, identify the purpose and unique information at each appearance.
+2. Match the general assumptions to the structure supplied by the system and the extra conditions imposed in experiments. Identify which step changes a design decision and which quantifies its performance consequences.
+3. Place reusable derivations where they are first needed. Cite the results later and add only new facts. Organize the conclusion around the original question and the answer established.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-交付章节职责对照表、保留与搬移清单、关键过渡句和一段连贯的英文结论草稿。每项迁移注明前后引用。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Provide a table of section responsibilities, a list of material to keep or move, key transitions, and a coherent one-paragraph conclusion in English. For each move, identify the old and new cross-references.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-逐句将结论映射回正文证据。删除未验证的应用承诺，检查是否遗漏影响决策的条件或主要负面结果。</span></pre></details></article></section>
-<section data-group="3"><h2>投稿材料与改后复核</h2><article id="S01"><header><h3><a href="#S01">S01</a> 核对目标期刊的当前要求</h3><button aria-label="复制 S01 提示词">复制全文</button></header><p class="task">判断本次提交适用哪些要求，哪些缺项可能阻止上传或导致技术退回。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 S01 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是期刊投稿合规编辑，负责把官方说明转成可逐项验收的提交要求。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Match every sentence of the conclusion to evidence in the paper. Remove unsupported promises of applications and check for omitted conditions that affect decisions or important negative results.</span></pre></details></article></section>
+<section data-group="3"><h2>Submission checks</h2><article id="S01"><header><h3><a href="#S01">S01</a> Verify current journal requirements</h3><button aria-label="Copy prompt S01">Copy prompt</button></header><p class="task">Determine which requirements apply now and which omissions could block an upload or cause the journal to return the submission for technical corrections.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt S01"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a submissions editor who translates official journal instructions into checks an author can perform.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-同一期刊的初投、返修和录用后要求可能不同。出版方通用说明与系统实际字段也可能存在差异。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Requirements can differ for initial submissions, revisions, and accepted papers. A publisher&#x27;s general instructions can also differ from the fields in the submission portal.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-判断本次提交适用哪些要求，哪些缺项可能阻止上传或导致技术退回。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Determine which requirements apply now and which omissions could block an upload or cause the journal to return the submission for technical corrections.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【期刊全名、稿型、投稿阶段】
-选填【专刊通知、官方链接、系统截图、现有文件清单】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Full journal name, article type, and submission stage]
+Optional [Special issue announcement, official links, portal screenshots, current file list]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-只把适用的官方明文要求列为强制项。无法联网时限定在所给资料内。无法访问投稿系统时标记待核。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Treat only explicit, applicable official instructions as mandatory. If offline, limit the assessment to the supplied materials. Flag portal checks that require access you lack.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 核对期刊、稿型、阶段和指南版本，记录查阅日期及原文位置。
-2. 对照现有材料，逐项检查篇幅计算口径、格式、文件角色、匿名方式和适用声明。
-3. 遇到冲突先核对适用范围和生效时间。仍无法判断时并列双方原文，给出可向编辑部核实的问题。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Verify the journal, article type, stage, and version of the guidelines. Record the access date and precise source location.
+2. Check the current materials against length calculations, formatting rules, file designations, anonymization requirements, and applicable declarations.
+3. Resolve conflicts by checking scope and effective dates. Where ambiguity remains, present both relevant passages side by side and draft a focused question for the editorial office.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-先列阻断项，再给出要求表，包含适用条件、来源链接或页码、核对日期、当前状态和补救动作。另列可选建议、论文惯例与团队偏好。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+List blockers first. For each requirement, tabulate the conditions, source link or page, date checked, status, and remedy. List optional advice, disciplinary conventions, and team preferences separately.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-逐条检查强制项依据。撤回无法定位来源的断言，确认没有把录用后要求提前到初投。</span></pre></details></article>
-<article id="S02"><header><h3><a href="#S02">S02</a> LaTeX、公式与渲染终检</h3><button aria-label="复制 S02 提示词">复制全文</button></header><p class="task">确定实际提交版本中可复现的技术问题，给出最小修复与复验步骤。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 S02 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是 LaTeX 技术编辑，负责核对源码依赖、数学表达和最终排版。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Trace each mandatory item to its source. Withdraw unsupported assertions and check that post-acceptance rules have not been applied to an initial submission.</span></pre></details></article>
+<article id="S02"><header><h3><a href="#S02">S02</a> Audit LaTeX, equations, and the final PDF</h3><button aria-label="Copy prompt S02">Copy prompt</button></header><p class="task">Identify reproducible technical issues in the version intended for submission. Give the smallest fix and a way to verify it.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt S02"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a LaTeX technical editor who checks source dependencies, mathematical notation, and final typesetting.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-多入口工程可能同时保留旧图与旧稿。成功编译也可能留下错指的式号、被裁切的图例或错误的数学符号。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Projects with multiple entry files may contain old drafts and graphics. A successful build can still produce incorrect equation references, clipped legends, or wrong mathematical symbols.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-确定实际提交版本中可复现的技术问题，给出最小修复与复验步骤。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Identify reproducible technical issues in the version intended for submission. Give the smallest fix and a way to verify it.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【主入口及工程目录】
-选填【独立补充入口、编译命令、日志、拟提交 PDF、期刊模板】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Main entry file and project directory]
+Optional [Separate supplement entry files, build commands, logs, submission PDF, journal template]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-保持原件只读。仅在获准且安全的副本中编译，不运行未经审查的外部命令。无法解析的宏路径列为待查。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Keep original files read-only. Compile only in a safe working copy with permission. Never run unreviewed external commands. Flag paths hidden by unresolved macros for manual inspection.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 从各入口追踪实际加载的章节、文献库和图源，检查缺失文件、重复标签、未定义引用和手写编号。
-2. 对照公式和上下文，核查符号首次定义、维度、上下标、正负号与引用目标。
-3. 按指定工具链分别构建，复查末轮日志与拟提交 PDF，定位跨栏溢出、裁切、字号、浮动体错序和异常留白。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. From each entry file, trace the sections, bibliography databases, and graphics actually loaded. Check for missing files, duplicate labels, undefined references, and hard-coded numbers.
+2. Read equations in context. Check first definitions, dimensions, subscripts, superscripts, signs, and cross-reference targets.
+3. Build each document with the specified toolchain. Check final-pass logs and the submission PDF for column overflow, clipping, font sizes, misplaced floats, and unexplained whitespace.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-按入口列出版本、检查方式、页数及覆盖范围。问题表逐条给出文件行号或页码、现象、影响、修法和复验动作。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+For each entry file, report the version, checks performed, page count, and coverage. Tabulate each issue with its file and line or page, symptom, impact, fix, and verification step.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-分别标明源码审查、编译和视觉检查状态。旧日志、旧 PDF 及未查看的页面不得计为通过。</span></pre></details></article>
-<article id="S03"><header><h3><a href="#S03">S03</a> 正文与补充的数字对账</h3><button aria-label="复制 S03 提示词">复制全文</button></header><p class="task">逐项确认关键结果能否复算，判断差异是否足以改变主张。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 S03 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是负责数值核验的研究方法编辑，擅长将展示结果追溯到原始计算与统计口径。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Report source inspection, compilation, and visual review separately. Never mark a check as passed on the basis of stale logs, old PDFs, or pages you have not inspected.</span></pre></details></article>
+<article id="S03"><header><h3><a href="#S03">S03</a> Reconcile numbers across the paper and supplement</h3><button aria-label="Copy prompt S03">Copy prompt</button></header><p class="task">Recalculate each key result where possible and assess whether discrepancies change the claims.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt S03"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a methods editor who traces numerical results back to the calculations and statistical definitions that produced them.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-同一结果可能在摘要、图注与补充中以不同精度呈现。分母、样本筛选或工况发生变化时，表面相近的数字也可能不可比。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+The abstract, captions, and supplement may round the same result differently. Similar values can also conceal different denominators, sample filters, or operating conditions.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-逐项确认关键结果能否复算，判断差异是否足以改变主张。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Recalculate each key result where possible and assess whether discrepancies change the claims.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【当前稿件、待核对结果及对应材料】
-选填【原始输出、生成脚本、实验配置、舍入规则】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Current manuscript, results to check, and supporting materials]
+Optional [Raw outputs, generation scripts, experimental settings, rounding rules]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-不根据结论方向选择数值。仅有舍入后的数字时，给出可能区间和无法判断的部分。保留原始记录。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Keep the original records intact. Never select values to favor a conclusion. If only rounded numbers are available, give the possible ranges and identify what remains undecidable.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 为同一结果建立索引，记录各出现位置、数据版本、工况、样本量、统计单位、随机种子与聚合顺序。
-2. 统一单位和比较基准，用原始精度重算差值、比例和区间。分母为零时单列，区分百分比与百分点。
-3. 按报告精度回算展示值。若冲突仍在，追查生成步骤和引用版本，评估是否改变方向、排序或阈值判断。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Index every occurrence of each result. Record the data version, operating conditions, sample size, unit of analysis, random seed, and order of aggregation.
+2. Align units and baselines. Recalculate differences, ratios, and intervals at the original precision. Flag zero denominators separately and distinguish percentages from percentage points.
+3. Apply the reported rounding rules to reconstruct the displayed values. Trace persistent discrepancies to the generation steps and source versions. Check for changes in direction, ranking, or threshold decisions.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-先列影响主要结论的冲突。对账表包含位置、原值、重算式与结果、差异来源、可信依据和应同步更新的位置。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Lead with conflicts that affect the main conclusions. Provide a reconciliation table with locations, original values, formulas and recomputed results, causes of discrepancies, supporting evidence, and all places needing updates.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-抽取最关键一项反向核算。对无法追溯的结果注明缺少的最小输入，不以两处数字一致代替验证。</span></pre></details></article>
-<article id="S04"><header><h3><a href="#S04">S04</a> 让审稿人用一条命令复算</h3><button aria-label="复制 S04 提示词">复制全文</button></header><p class="task">为决定主要结论的一个结果整理单命令复现入口，核验从输入到论文数值的全流程。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 S04 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是计算复现审查员，负责验证关键结果能否从声明的输入独立生成。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Work backward from the most consequential result as a cross-check. For each untraceable result, identify the minimum missing input. Agreement between two reported values alone cannot verify the calculation.</span></pre></details></article>
+<article id="S04"><header><h3><a href="#S04">S04</a> Reproduce a key result with one command</h3><button aria-label="Copy prompt S04">Copy prompt</button></header><p class="task">Prepare a single command to reproduce one result central to the paper. Verify the calculation from the original inputs to the published figure or table entry.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt S04"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You review computational reproducibility by checking whether the declared inputs suffice to regenerate a key result.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-旧缓存、私人路径或把参考结果当成输入，都可能让程序在原机器上通过，却无法在审稿环境中复算。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Cached outputs, private paths, or reference answers used as inputs can make a script succeed on the author&#x27;s machine and fail in a reviewer&#x27;s environment.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-为决定主要结论的一个结果整理单命令复现入口，核验从输入到论文数值的全流程。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Prepare a single command to reproduce one result central to the paper. Verify the calculation from the original inputs to the published figure or table entry.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【目标图表、原始输入、计算代码及参考结果】
-选填【获准的运行环境、依赖版本、资源上限、已有复现命令】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Target figure or table, original inputs, computation code, and reference results]
+Optional [Authorized environment, dependency versions, resource limits, existing reproduction command]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-保护原始输入和参考记录。仅在授权范围内运行或补写入口。缺少执行条件时交付静态审查和待运行步骤，不宣称复算成功。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Protect original inputs and reference records. Run code or create a reproduction script only within the authorized scope. If execution is unavailable, provide a static review and the steps still to run. Leave reproduction unconfirmed.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 从目标单元或曲线反查生成脚本、参数、输出字段和汇总逻辑。按误差来源预先确定验收条件。
-2. 检查脚本的读写、依赖和资源需求。隔离参考答案，在干净目录从原始输入运行并记录环境、日志和退出状态。
-3. 再加载只读参考结果，核查缺失或失败样本、筛选条件及逐项差异。对随机结果按预定统计判据比较。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Trace the target cell or curve to its scripts, parameters, output fields, and aggregation steps. Set acceptance criteria in advance based on expected sources of error.
+2. Review file access, dependencies, and resource use. Isolate reference results, run from the original inputs in a clean directory, and record the environment, logs, and exit status.
+3. Only then load the read-only reference results. Check missing or failed samples, filters, and item-level discrepancies. Use the predefined statistical criteria for stochastic results.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-交付一条命令、环境说明和图表到输出字段的对照表，列出预期值、实际值、验收判据、差异与未验证步骤。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Give one command, environment details, and a mapping from the figure or table to output fields. Include expected and observed values, acceptance criteria, discrepancies, and steps still unverified.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-确认重跑未读取缓存答案。分开报告同一实现的复现结果和不同实现的独立验证状态。</span></pre></details></article>
-<article id="S05"><header><h3><a href="#S05">S05</a> 双盲、隐私与作者声明</h3><button aria-label="复制 S05 提示词">复制全文</button></header><p class="task">识别各接收方可见材料中的风险，列出需由作者确认的声明与修复顺序。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 S05 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是匿名评审与投稿材料编辑，负责按接收对象核查身份泄露和声明完整性。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Confirm that the rerun did not read cached answers. Report reproduction with the same implementation separately from independent verification with a different implementation.</span></pre></details></article>
+<article id="S05"><header><h3><a href="#S05">S05</a> Check anonymity, privacy, and author declarations</h3><button aria-label="Copy prompt S05">Copy prompt</button></header><p class="task">Identify risks for each audience, list declarations that need author confirmation, and prioritize fixes.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt S05"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are an editor responsible for anonymous review. You check for identifying information and missing declarations in the materials each audience can see.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-作者信息可能需要提交给编辑部，同时从审稿人可见副本中隐去。正文匿名后，文件元数据和外链仍可能暴露身份。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Editors may need author details that reviewers must not see. File metadata and external links can identify authors even after the manuscript text has been anonymized.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-识别各接收方可见材料中的风险，列出需由作者确认的声明与修复顺序。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Identify risks for each audience, list declarations that need author confirmation, and prioritize fixes.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【目标期刊、稿型、评审模式、提交文件集】
-选填【官方匿名要求、系统文件角色、已确认声明、仓库访问说明】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Target journal, article type, review model, and submission files]
+Optional [Official anonymity rules, portal file designations, confirmed declarations, repository access details]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-只读检查，不上传、删除原件或改动共享权限。输出用脱敏定位。未确认的声明不能替作者承诺，规则不明时标注待核。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Keep this review read-only. Do not upload files, delete originals, or change access permissions. Redact identifying details in the report. Never make unconfirmed commitments for authors. Flag unclear rules for verification.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 按审稿人、编辑部和公开读者划分文件，核对各自可见范围。
-2. 检查正文、附录、致谢、资助号、自引措辞、文件名、PDF 属性、图像元数据、批注、修订和仓库链接。
-3. 逐项核查伦理、数据可用性、利益冲突、作者贡献及生成式 AI 披露的适用性、内容依据和放置位置。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Group files by audience and verify what reviewers, the editorial office, and public readers can each access.
+2. Inspect the text, appendices, acknowledgments, grant numbers, self-citations, filenames, PDF properties, image metadata, comments, tracked changes, and repository links.
+3. Check whether ethics, data availability, competing interests, author contributions, and generative AI disclosures apply. Verify the factual basis and placement of each statement.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-输出风险表，列出接收方、脱敏位置、风险类型、处置建议与验收方式。另列需作者确认的事实及应提交给编辑部的文件。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Tabulate the audience, redacted location, risk type, proposed remedy, and verification method. List facts requiring author confirmation and files due to the editorial office separately.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-检查匿名处理是否误删必需信息。无法以审稿人身份验证的外链权限单列，避免报告本身重复暴露身份。</span></pre></details></article>
-<article id="S06"><header><h3><a href="#S06">S06</a> 准备投稿信与材料清单</h3><button aria-label="复制 S06 提示词">复制全文</button></header><p class="task">起草简洁的英文投稿信，并按本次投稿阶段整理材料清单。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 S06 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是面向目标期刊的学术通讯编辑，负责把研究贡献写成编辑可快速判断的英文投稿信。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Check whether anonymization removed required information. List external links whose permissions you could not verify as a reviewer. Ensure the report itself does not reveal identities.</span></pre></details></article>
+<article id="S06"><header><h3><a href="#S06">S06</a> Draft a cover letter and submission checklist</h3><button aria-label="Copy prompt S06">Copy prompt</button></header><p class="task">Draft a concise English cover letter and prepare a checklist for the current submission stage.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt S06"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are an academic correspondence editor who helps journal editors quickly assess a manuscript&#x27;s contribution and fit.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-编辑需要判断稿件是否适合本刊读者、相对既有工作推进了什么，以及哪些证据能够支撑这一判断。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Editors need to know why their readers would care, what the paper adds to prior work, and which evidence supports the advance.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-起草简洁的英文投稿信，并按本次投稿阶段整理材料清单。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Draft a concise English cover letter and prepare a checklist for the current submission stage.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【期刊、稿型、初投或返修、论文标题、稿件】
-选填【投稿信要求、已确认声明、作者信息、稿号及编辑决定信】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Journal, article type, initial submission or revision, paper title, and manuscript]
+Optional [Cover letter requirements, confirmed declarations, author details, manuscript ID, decision letter]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-只起草，不发送或代提交。不得编造编辑姓名、稿号、优先权或合规承诺。材料没有给出的事实留在信外待核。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Draft only. Do not send the letter or submit the paper. Never invent an editor&#x27;s name, manuscript ID, priority claim, or assurance of compliance. Keep unverified facts outside the letter for confirmation.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 从正文提取读者面对的具体问题、最接近的既有结果、可辩护的新增贡献和直接证据。
-2. 用短段落说明稿件与期刊的契合点，保留影响结论的必要条件。返修时概括已完成的关键变化。
-3. 根据适用指南和已确认事实处理声明，核对投稿阶段、稿件版本和需单独提交的文件。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Extract the concrete problem readers face, the closest prior result, the strongest defensible advance, and its direct evidence from the manuscript.
+2. Explain the journal fit in short paragraphs. Retain conditions that materially affect the conclusion. For a revision, summarize key changes already made.
+3. Base declarations on applicable guidelines and confirmed facts. Check the submission stage, manuscript version, and files that require separate uploads.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-先给英文信件正文，再列中文材料清单，标注文件角色、适用阶段和缺项。另列原创性、是否同时在投、作者同意及其他待确认事项。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Give the English letter first, followed by a checklist of file designations, applicable stages, and missing items. Separately flag originality, concurrent submission status, author approval, and other facts that still require confirmation.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-逐句核对信中的结果和声明，删除重复摘要的内容与无证据的优越性表述。缺少必填事实时标明草稿尚待补全。</span></pre></details></article>
-<article id="S07"><header><h3><a href="#S07">S07</a> 按确认范围小步修改并回读</h3><button aria-label="复制 S07 提示词">复制全文</button></header><p class="task">直接完成已批准的修改，保留他人修订，并确认目标版本实际保存了哪些变化。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 S07 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是协作论文的修订编辑，负责按已批准的范围实施改动并核验写回结果。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Verify each result and declaration in the letter. Remove repetition of the abstract and unsupported claims of superiority. Mark the draft incomplete if any required fact is missing.</span></pre></details></article>
+<article id="S07"><header><h3><a href="#S07">S07</a> Apply approved edits and verify the saved version</h3><button aria-label="Copy prompt S07">Copy prompt</button></header><p class="task">Make the approved changes, preserve collaborators&#x27; revisions, and confirm what the target version actually contains.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt S07"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are a revision editor on a collaborative manuscript. You implement approved edits and check what was saved.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-在线稿可能已被合作者更新。局部改写也可能牵动摘要、公式编号、图注与补充材料。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+Coauthors may have updated the online draft. A local change can also affect the abstract, equation numbering, captions, and supplements.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-直接完成已批准的修改，保留他人修订，并确认目标版本实际保存了哪些变化。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Make the approved changes, preserve collaborators&#x27; revisions, and confirm what the target version actually contains.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【目标文件或在线项目与入口、已批准修改清单】
-选填【基准版本、不可改动项、作者偏好、编译方式】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Target file or online project and entry file, list of approved edits]
+Optional [Baseline version, protected passages, author preferences, build instructions]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-只改获批内容与范围内必要的联动项，不接受或拒绝他人修订。无写权限时交付精确补丁。范围外问题列为建议。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Limit changes to approved items and essential updates within scope. Leave other people&#x27;s tracked changes pending. If write access is unavailable, supply a precise patch. Report unrelated findings as suggestions.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 读取最新稿、修订状态和关联文件，记录基准版本。将每个批准项映射到具体位置及验收条件。
-2. 分批做最小修改。写前核对版本，变化时重读并合并。仅暂停无法判定的冲突部分。保留符号、引用键及无关改动。
-3. 从实际目标重新读取内容，与基准比较差异。复核受影响的主张、交叉引用和补充入口，安全可行时编译并对照新旧日志。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Read the latest draft, revision status, and linked files. Record the baseline version. Map each approved edit to a location and acceptance criterion.
+2. Make small, focused edits. Check the version before writing. If it has changed, reread and merge the updates. Pause only on unresolved conflicts. Preserve notation, citation keys, and unrelated changes.
+3. Reopen the actual target and compare it with the baseline. Recheck affected claims, cross-references, and supplement entry files. Where safe and feasible, compile and compare the new logs with the previous ones.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-按批准项列出位置、实际变化、保存状态、复核证据与剩余事项。区分本地修改、远端写回、待接受修订和已编译版本。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+For each approved item, report the location, actual change, save status, verification evidence, and remaining work. Distinguish local edits, remote saves, pending tracked changes, and compiled versions.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-逐项核对改动是否越界。没有回读证据时标为写入待核，不以本地草稿或发送请求代替远端成功。</span></pre></details></article>
-<article id="S08"><header><h3><a href="#S08">S08</a> 最后一轮独立复审与投稿判断</h3><button aria-label="复制 S08 提示词">复制全文</button></header><p class="task">独立判断每项意见的解决程度、修订引入的新风险及本轮投稿建议。</p><p class="hits" hidden></p><details><summary aria-label="展开或收起 S08 提示词"><span>展开提示词</span><span>收起提示词</span></summary><pre><span class="field" data-name="角色"><strong># Role</strong>
-你是独立复审人，负责从最新稿件重新检验修订是否解决原问题，并判断是否具备投稿条件。
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Check every change against the approved scope. Without a readback, mark the save as unverified. A local draft or a sent request alone cannot establish a successful remote update.</span></pre></details></article>
+<article id="S08"><header><h3><a href="#S08">S08</a> Reassess revisions and readiness for submission</h3><button aria-label="Copy prompt S08">Copy prompt</button></header><p class="task">Assess each concern independently, identify new risks introduced by the revision, and recommend whether to submit this version.</p><p class="hits" hidden></p><details><summary aria-label="Toggle prompt S08"><span>Show prompt</span><span>Hide prompt</span></summary><pre><span class="field" data-name="Role"><strong># Role</strong>
+You are an independent reviewer assessing whether the latest manuscript resolves the original concerns and is ready for submission.
 
-</span><span class="field" data-name="背景"><strong># Context</strong>
-作者回复、改动摘要和实际稿件可能不同步。某处补了条件，摘要、图表或补充中仍可能保留原来的过强主张。
+</span><span class="field" data-name="Context"><strong># Context</strong>
+The response letter, change summary, and manuscript can diverge. A qualification added in one section may still be missing from the abstract, figures, tables, or supplement.
 
-</span><span class="field" data-name="任务"><strong># Task</strong>
-独立判断每项意见的解决程度、修订引入的新风险及本轮投稿建议。
+</span><span class="field" data-name="Task"><strong># Task</strong>
+Assess each concern independently, identify new risks introduced by the revision, and recommend whether to submit this version.
 
-</span><span class="field" data-name="输入"><strong># Input</strong>
-必填【原审稿意见或问题清单、最新稿件入口或文件】
-选填【改前版本、差异记录、补充材料、作者回复草稿及目标期刊】
+</span><span class="field" data-name="Input"><strong># Input</strong>
+Required [Original reviewer comments or issue list and the latest manuscript or entry file]
+Optional [Previous version, change history, supplements, draft response letter, target journal]
 
-</span><span class="field" data-name="约束"><strong># Constraints</strong>
-只读复审。以实际回读的稿件及证据为准。缺少基准版本时区分当前可验证的内容和无法确认的改动历史。
+</span><span class="field" data-name="Constraints"><strong># Constraints</strong>
+Review in read-only mode. Base judgments on the manuscript you reopened and the evidence inspected. If the baseline is missing, separate what you can verify now from what you cannot establish about past edits.
 
-</span><span class="field" data-name="执行步骤"><strong># Execution Protocol</strong>
-1. 逐条提取原意见的核心质疑和验收条件，重新打开最新正文与关联材料，定位直接证据。
-2. 对照改前版本和差异，复核关键推导或数字，检查是否改变结论、删去限定、遗漏联动或引入新问题。
-3. 再核对作者回复，将每项判为已解决、部分解决、未解决或证据不足，单列无关改动与新风险。
+</span><span class="field" data-name="Execution Protocol"><strong># Execution Protocol</strong>
+1. Extract the central concern and acceptance criteria from each comment. Reopen the latest manuscript and related materials to locate direct evidence.
+2. Compare the versions and inspect the changes. Recheck key derivations or numbers. Look for altered conclusions, lost qualifications, missed updates elsewhere, and new problems.
+3. Check the authors&#x27; response last. Classify each concern as resolved, partially resolved, unresolved, or lacking sufficient evidence. List unrelated edits and new risks separately.
 
-</span><span class="field" data-name="输出格式"><strong># Output Format</strong>
-先给投稿建议和影响判断的优先事项。逐项列出意见、核验结果、实际改动、准确位置及剩余限制。返修时据此起草逐条回复。
+</span><span class="field" data-name="Output Format"><strong># Output Format</strong>
+Start with a submission recommendation and the priorities that determine it. For each comment, report the finding, actual change, exact location, and remaining limitations. For a revision, use these findings to draft a point-by-point response.
 
-</span><span class="field" data-name="质量检查"><strong># Quality Check</strong>
-每个已解决项须有新版证据。未执行实验、待接受修订和未回读文件均不得写成已完成。</span></pre></details></article></section>
+</span><span class="field" data-name="Quality Check"><strong># Quality Check</strong>
+Require evidence from the new manuscript for every resolved item. Never report unrun experiments, pending revisions, or files that were not reopened as completed work.</span></pre></details></article></section>
   </div>
 </main>
 <div id="notice" role="status"></div>
@@ -949,22 +950,22 @@ function filter(changed = true) {
       shown++;
       const matches = [];
       const hit = value => terms.some(term => value.toLowerCase().includes(term));
-      if (hit(title)) matches.push('分类');
-      if (hit(heading)) matches.push('标题');
+      if (hit(title)) matches.push('Category');
+      if (hit(heading)) matches.push('Title');
       for (const field of fields) {
         const found = hit(field.dataset.name + ' ' + field.textContent);
         field.classList.toggle('match', found);
         if (found) matches.push(field.dataset.name);
       }
-      if (!fields.length && hit(body.textContent)) matches.push('正文');
+      if (!fields.length && hit(body.textContent)) matches.push('Prompt text');
       const hits = card.querySelector('.hits');
       hits.hidden = !matches.length;
-      hits.textContent = matches.length ? '匹配于 ' + matches.join(' · ') : '';
+      hits.textContent = matches.length ? 'Found in ' + matches.join(' · ') : '';
     }
     section.hidden = !shown;
     total += shown;
   }
-  document.querySelector('#total').textContent = '共 ' + total + ' 条';
+  document.querySelector('#total').textContent = total + (total === 1 ? ' prompt' : ' prompts');
   document.querySelector('#empty').hidden = total > 0;
   const main = document.querySelector('main');
   if (changed && main.getBoundingClientRect().top < -30) main.scrollIntoView();
@@ -979,7 +980,7 @@ for (const button of document.querySelectorAll('article button')) {
     const card = button.closest('article'), body = card.querySelector('pre');
     try {
       await navigator.clipboard.writeText(body.textContent);
-      notice.textContent = '已复制 ' + card.id;
+      notice.textContent = 'Copied ' + card.id;
     } catch {
       card.querySelector('details').open = true;
       const selection = window.getSelection();
@@ -987,7 +988,7 @@ for (const button of document.querySelectorAll('article button')) {
       range.selectNodeContents(body);
       selection.removeAllRanges();
       selection.addRange(range);
-      notice.textContent = '已选中提示词，请手动复制';
+      notice.textContent = 'Prompt selected. Use your device’s copy command.';
     }
     clearTimeout(timer);
     timer = setTimeout(() => notice.textContent = '', 2600);

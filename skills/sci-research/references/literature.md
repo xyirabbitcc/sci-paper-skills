@@ -1,22 +1,22 @@
-# 近邻工作与引文
+# Prior work and citations
 
-## 找到真正相邻的工作
+## Find the closest work
 
-1. 将问题拆成研究对象、理论工具或识别策略、变量关系、情境与信息条件。为核心量列出其它学科可能使用的名称。理论工作同时搜等价问题，例如增广变量后的形式。
-2. 从作者最倚重和最容易被遗漏的两类工作入手。结合权威索引、原文及其引用链，优先查清能直接推出核心结论的结果。记录实际检索日、来源、检索式、筛选范围和无法获取的全文。
-3. 判断强弱要在同一比较轴上。问双方固定什么、让什么趋于极限、讨论可行性还是代价、给的是逐对象结果还是统一保证。用对方的记号写出到本文的映射，逐一核验假设。
-4. 若已有结果覆盖主张，报告准确的已有贡献。继续检查是否留下新的可计算构造、可验证条件、成本界或实际设计后果。没有可辩护差异时直说。
+1. Identify the study object, theoretical framework or identification strategy, relationships among variables, setting, and available information. List alternative names for key quantities across disciplines. In theoretical work, search for equivalent formulations, including those that introduce auxiliary variables.
+2. Start with the work the authors rely on most and the work they are most likely to have missed. Follow citation chains through authoritative indexes and original papers. Prioritize results that might directly imply the central claim. Record the search date, sources, queries, screening criteria, and any full texts you could not obtain.
+3. Compare results on the same terms. What does each hold fixed? What tends to a limit? Does the result address feasibility or cost? Is the guarantee pointwise or uniform? Express the mapping to the current paper in the earlier work's notation and check each assumption.
+4. If prior work establishes the claim, credit it precisely. Check what remains new, such as a computable construction, verifiable conditions, a cost bound, or a practical design consequence. State plainly when no defensible difference remains.
 
-## 逐句证据表
+## Check support sentence by sentence
 
-将带多个引文或多个谓词的句子拆成原子主张。每个主张与每篇来源单独配对。
+Break sentences with several citations or predicates into individually testable claims. Assess each claim against each cited source separately.
 
-| 位置和原子主张 | 来源与稳定链接 | 版本、页、式或定理 | 原文对象与条件 | 关系 | 处置 |
+| Location and precise claim | Source and stable link | Version, page, equation, or theorem | Original subject and conditions | Support | Action |
 |---|---|---|---|---|---|
 
-- 关系分为直接支持、部分支持、方法背景、相反证据、原文未核验。若仅见摘要，只为摘要明确陈述的内容作证。书目信息存在和正文能否支持该句分开判断。
-- 检查作者、题名、版本、年份、卷页或文章号与 DOI。预印本和正式版的页码与结论可能不同。不要把某一版的定理编号套到另一版。
-- “然而”之前和之后用同一对象和结果量重写。若前文只讨论存在性，后文可以问代价怎样计算，但不能据此声称前文证明了代价很高。
-- 优先缩小措辞、替换到直接来源、拆分或删除误引。未获得支持的主张不靠增加引用数量修补。
+- Classify each pairing as direct support, partial support, methodological background, contrary evidence, or original text unverified. If only the abstract is available, credit only what it explicitly states. Check the bibliographic record and substantive support separately.
+- Verify authors, title, version, year, volume, pages or article number, and DOI. The published paper may differ from the preprint in pagination and conclusions. Check theorem numbers in the version cited.
+- Restate both sides of “however” using the same object and outcome. If prior work establishes existence, a legitimate follow-up is how to compute the cost. Existence alone says nothing about whether that cost is high.
+- Narrow the claim, cite a direct source, split the sentence, or remove a misplaced citation. Adding citations cannot repair a claim that none of them supports.
 
-无法联网时明确语料边界，给出可执行的补查式。不要补造 DOI、页码、引文、检索命中数或优先权。
+When offline, identify the material available for review and supply queries for follow-up searches. Never fabricate DOIs, page numbers, quotations, hit counts, or claims of priority.

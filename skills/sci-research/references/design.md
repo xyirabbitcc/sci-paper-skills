@@ -1,27 +1,27 @@
-# 验证设计与复算
+# Study design and independent checks
 
-## 一条主张对应一次可判断的比较
+## Give each claim a decisive comparison
 
-先写明若机制成立会出现什么，若最可信的替代解释成立又会出现什么。选择能区分二者的最小实验。没有区分能力的图仅作描述。按研究对象选择需要的字段。
+Predict the outcome under the proposed mechanism and under the strongest competing explanation. Choose the smallest experiment that distinguishes them. A figure consistent with both can serve as a descriptive illustration. Select the table fields that fit the study.
 
-| 主张 | 比较对象及最强基线 | 保持相同 | 唯一改变 | 主要指标和单位 | 判据及其依据 | 未通过时怎样解释 |
+| Claim | Comparator and strongest baseline | Held fixed | Single change | Primary metric and units | Criterion and rationale | Interpretation if the test fails |
 |---|---|---|---|---|---|---|
 
-- 信息、训练或标定数据、预处理、版本、调参预算、求解精度、可行性筛选与硬件应可比。额外信息的理想解可以单列为上界或参照。
-- 区分独立单位、嵌套或重复测量和随机重跑。先按部署时真正陌生的单位划分训练与测试。预处理、特征选择和调参全程遵守分组边界，涉及未来预测时再核对时间窗是否重叠。报告不确定性时说明估计对象和假设，避免把时间点或随机种子当独立受试者。观察关联不能自动支持干预效果。
-- 同时报主要指标的绝对值、差值和相对值的分母。分母接近零时优先看原始量和决策阈值。把渐近规律、有限区间内实际收益和算力开销分开检验。
-- 消融一次只改变一个可解释因素。另做边界、失效情形或外部验证。明确哪些预先指定，哪些是看过数据后提出。
-- 数学保证可按“假设成立的构造、假设边缘、超出范围的诊断”组织。不要把所有研究都强行套进数据集排行榜。
+- Match available information, training or calibration data, preprocessing, versions, tuning budgets, solver tolerances, feasibility screening, and hardware. Report an ideal solution that uses extra information separately as a reference or, where justified, an upper bound.
+- Distinguish independent units, nested or repeated measurements, and stochastic reruns. Split training and test data by the units that will be unseen at deployment. Respect group boundaries throughout preprocessing, feature selection, and tuning. Check for overlapping time windows in forecasting. State the estimand and assumptions behind uncertainty estimates. Do not count time points or random seeds as independent subjects. An observed association alone cannot establish the effect of an intervention.
+- Give absolute values, differences, and the denominator of any relative measure. When the denominator approaches zero, prioritize raw values and decision thresholds. Evaluate asymptotic behavior, practical gains over a finite range, and computational cost separately.
+- Change one interpretable factor at a time in ablations. Test boundaries, failure cases, or external validity separately. Identify which checks were prespecified and which were prompted by the data.
+- For mathematical guarantees, consider examples satisfying the assumptions, cases near their limits, and diagnostic cases outside the stated scope. Use benchmark rankings only where they answer the research question.
 
-## 复算时保留审计线索
+## Keep an audit trail
 
-从论文中选会改变决策的一个表格单元或曲线，逆向定位原始输入、变换、脚本、参数、版本和产物。读脚本后再决定如何安全执行，在独立目录重算，避免覆写参考结果。明确比较公差是由舍入、数值误差还是统计波动决定。未运行时只给静态检查发现和可运行命令。
+Choose a table entry or curve that could change a decision. Trace it back to the raw inputs, transformations, scripts, parameters, versions, and outputs. Inspect scripts before deciding how to run them safely. Recompute in a separate directory to protect reference results. Explain whether rounding, numerical error, or statistical variation determines the comparison tolerance. If no code ran, report only static findings and commands for a future run.
 
-| 证据 | 可以支持的判断 | 进一步核实 |
+| Evidence | What it supports | What still needs checking |
 |---|---|---|
-| 有限点抽查 | 所列输入上的结果 | 点间界、全域覆盖或证明 |
-| 高精度或网格加密 | 数值稳定性线索 | 截断误差、模型误差和独立实现 |
-| 区间或形式验证 | 在已验证前提和域上的界 | 分区无遗漏、未决单元、舍入、切换及失败处理 |
-| 从原始输入开始的复跑 | 该实现能否重现记录 | 独立验证模型与方法正确性 |
+| Finite spot checks | Results at the tested inputs | Bounds between points, full coverage, or proof |
+| Higher precision or a finer grid | Evidence of numerical stability | Truncation error, model error, and independent implementation |
+| Interval or formal verification | Bounds under verified assumptions over the verified domain | Complete partition coverage, unresolved cells, rounding, switches, and failure handling |
+| Rerun from raw inputs | Whether the implementation reproduces recorded results | Independent validation of the model and method |
 
-若声称可部署，核对从原始输入到最终约束检查的完整精度路径。披露中途用到的高精度、预知信息及离线步骤。
+For deployment claims, check numerical precision throughout the process, from raw inputs through the final feasibility check. Disclose any intermediate use of higher precision, advance information, or offline computation.

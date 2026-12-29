@@ -1,28 +1,28 @@
-# 审稿判断
+# Review criteria and evidence
 
-## 按影响分级
+## Assess impact
 
-| 严重性 | 判断依据 | 需要作者做什么 |
+| Classification | Evidence | What the author should do |
 |---|---|---|
-| 核心结论受阻 | 满足全部假设的反例、主要结果无法识别、关键数据泄漏，或已有理论完整覆盖所称的唯一创新 | 重构主张、方法或研究设计，说明是否仍有独立贡献 |
-| 重要修订 | 证明少一环、没有同条件对照、计算证据不可追溯或摘要扩大了定理 | 指定要补的推导、实验、原始记录或收窄措辞 |
-| 局部修正 | 记号、措辞、编号或图注影响理解，证据链完整 | 给出可替换句或最小修改 |
-| 待核 | 缺少原文、数据、图像、附录或运行权限 | 写明阻碍验证的材料及两种可能结果的影响 |
+| Central claim at risk | A counterexample satisfies every assumption, the main effect is unidentifiable, critical data leakage affects the result, or prior theory fully covers the only claimed innovation | Reconsider the claim, method, or study design and identify any independent contribution that survives |
+| Major revision | A proof step is missing, a comparison uses unequal conditions, computation cannot be traced, or the abstract overstates a theorem | Supply the missing derivation, experiment, or original record, or narrow the wording |
+| Local correction | Notation, wording, numbering, or a caption impairs understanding while the evidence remains sound | Provide replacement wording or a small edit |
+| Unverified | The original source, data, figures, appendix, or permission to run code is missing | Identify what blocks verification and how each possible finding would affect the judgment |
 
-优先按被否定的命题分级。若反例否定核心定理，列为核心结论受阻。若反例只否定摘要多写的部分而主要结果仍成立，明确标出失效的主张，按收窄后对研究价值的实际影响分级。
+Classify a counterexample by the proposition it refutes. If it overturns a central theorem, flag the central claim. If it only refutes a stronger statement in the abstract, identify that statement and judge the impact of narrowing it on the contribution.
 
-“待核”表示证据状态，可同时注明潜在影响。一项排版问题若导致不等式方向改变，应按实际后果升级。
+“Unverified” describes the evidence available. Record potential severity separately. Escalate a formatting error that reverses an inequality according to its mathematical consequences.
 
-## 四条追问
+## Ask four questions
 
-**问题和增量。** 作者要改进谁的决策，事先知道什么，最终在什么量上受益。把最接近工作放到同一对象、信息、目标和误差尺度下。尝试由旧结果推出新结论，标出第一个需新增论证的步骤。不能仅凭搜不到同关键词判定首次。
+**What does the paper add?** Whose decision improves, what information is available beforehand, and which outcome improves? Compare the nearest work using the same object, information, objective, and error scale. Try to derive the new conclusion from an earlier result. Identify the first step that needs a new argument. An unsuccessful keyword search cannot establish priority.
 
-**严谨性。** 比较摘要与定理中“存在、唯一、对所有、局部、一致、充要、可计算”的量词。核验极限交换、取到性、切换、边界和常数的依赖。展示能触发问题的具体输入或第一处无法推出的式子。违反假设的案例解释适用域。在结论可由另一条路线得到时，批评当前证明，并给补证路线。
+**Does the argument hold?** Compare the abstract and theorems for claims of existence, uniqueness, universality, locality, uniformity, necessity, sufficiency, and computability. Check interchanges of limits, attainment, switching, boundaries, and the dependence of constants. Show an input that exposes the problem or the first equation that fails to follow. A case outside the assumptions illustrates scope. If a different argument can establish the result, identify the flaw in the current proof and outline the repair.
 
-**实验。** 每个卖点对应哪张图或哪个对照。核对基线版本、数据分割、匹配的信息与预算、独立重复单位、消融、误差棒、绝对影响及不良结果。分清经验趋势、数值近似与连续域证明。结论依赖证书时找实现、输入、未决分区、舍入、日志及可从干净目录复跑的入口。
+**Do the experiments test the claims?** Match each claimed benefit to a figure or comparison. Check baseline versions, data splits, matched information and budgets, independent units of replication, ablations, error bars, absolute effects, and adverse results. Distinguish empirical trends, numerical approximations, and proofs over continuous domains. If a claim depends on a certificate, locate the implementation, inputs, unresolved partition cells, rounding procedure, logs, and a command that runs from a clean directory.
 
-**引用。** 按原子主张逐句查证。每篇文献记录对应句、来源版本、原文页或定理、匹配条件及直接支持、部分支持、背景、相反或未核实。一个句子引多篇时分别判断。元数据和摘要不代替全文核对。对“然而、尽管、首次、普遍、显著”等词，指出到底比较什么或依据何在。
+**Do the citations support the text?** Check each distinct claim in each sentence. For each citation, record the sentence, source version, page or theorem, matching conditions, and degree of support. Classify it as direct support, partial support, background, contrary evidence, or unverified. Assess multiple citations separately. Check the full text wherever the metadata and abstract cannot establish a claim. For words such as “however,” “despite,” “first,” “generally,” and “significant,” identify the precise comparison or supporting evidence.
 
-## 一个有判别力的意见长什么样
+## Example of an actionable comment
 
-> 重要修订，结果表第 2 行。比较方法 A 同时获得了未来输入和更长运行预算，因此这张表不能把改善归于更新规则。保留这一行作为预知输入的参考，再让 A、B 使用相同历史窗口、停止条件和计算预算。若差异消失，将结论限于额外信息的价值。
+> Major revision, results table, row 2. Method A receives future inputs and a longer runtime budget, so the table cannot attribute the gain to the update rule. Keep this row as a reference with advance information. Rerun A and B with the same history window, stopping criterion, and compute budget. If the difference disappears, restrict the conclusion to what the extra information is worth.
