@@ -1,0 +1,4 @@
+interface:
+  display_name: "SCI Preflight · 投稿前终检"
+  short_description: "定位理论、实验、引用和投稿材料中的高风险问题，复核改动"
+  default_prompt: "用 $sci-preflight 对这篇稿件做投稿前终检，按影响排序，先只读并给出可复查的依据。"

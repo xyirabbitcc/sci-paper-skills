@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SCI Paper Skills · 科研提示词手册</title>
+<style>
+:root{--paper:#faf9f5;--ink:#202e2c;--teal:#10574d;--dim:#586865;--line:#d7ded9;--rust:#954322}
+*{box-sizing:border-box}
+body{margin:auto;width:min(1100px,91%);background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p,pre{margin:0}
+h1,h3{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;line-height:1.4}
+h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.035em;font-weight:500}
+h2,.cap{color:var(--dim);font-size:13px;letter-spacing:.08em;font-weight:600}
+h3{font-size:21px;overflow-wrap:anywhere}
+.mast{margin:30px 0;padding:16px 0 24px;border-top:4px solid var(--teal);border-bottom:1px solid var(--ink)}
+.cap,header,nav button,.meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cap{color:var(--teal)}
+.mast p{color:var(--dim);font-size:15px}
+main{display:grid;grid-template-columns:255px minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start;padding-bottom:90px}
+aside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:5px;background:transparent}
+button{cursor:pointer;padding:5px 13px;color:var(--teal);font-size:14px;flex:none;min-height:40px}
+button:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:1px}
+input{width:100%;padding:10px 12px;min-height:46px;background:white}
+.meta{margin:12px 0 16px;font-size:14px;color:var(--dim)}
+.meta button{min-height:32px;border:none;text-decoration:underline;text-underline-offset:4px}
+nav{display:grid;gap:5px}
+nav button{color:var(--ink);border-color:transparent;text-align:left;font-size:15px}
+nav button span{font:13px ui-monospace,monospace;opacity:.85}
+nav [aria-pressed=true],header button:hover{background:var(--teal);color:white}
+section+section{margin-top:32px}
+h2{margin-bottom:9px}
+article{scroll-margin-top:22px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:20px 26px 23px;margin-bottom:16px}
+article:target{border-color:var(--teal)}
+a{font:600 14px ui-monospace,monospace;color:var(--rust);text-decoration:none;margin-right:6px}
+a:hover{text-decoration:underline}
+.task,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+.task{color:var(--dim)}
+.hits{margin-top:9px;color:var(--rust);font-size:13px;overflow-wrap:anywhere}
+summary{width:fit-content;cursor:pointer;color:var(--teal);font-size:14px;font-weight:600;padding:10px 4px 0 0}
+details[open] summary span:first-child,details:not([open]) summary span:last-child{display:none}
+pre{border-top:1px solid var(--line);padding-top:14px;font:inherit}
+.field strong{font-size:13px;color:var(--dim);font-weight:500;letter-spacing:.02em}
+.field::before{content:attr(data-name);font-size:15px;color:var(--teal);font-weight:650;margin-right:.65em}
+.field.match::before{color:var(--rust);background:#fff1d9}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:5px;padding:9px 18px;width:max-content;max-width:92%}
+#notice:empty,[hidden]{display:none}
+@media(max-width:740px){
+ .mast{margin:18px 0;padding:10px 0 16px}
+ main{display:block}
+ aside{position:static;max-height:none;overflow:visible;margin-bottom:20px}
+ nav{display:flex;flex-wrap:wrap}
+ nav button{border-color:var(--line);padding:4px 9px;gap:6px;font-size:14px;max-width:100%;overflow-wrap:anywhere}
+ .meta{margin:6px 0}
+ article{padding:14px 16px 18px}
+ h3{font-size:19px}
+}
+@media print{aside,button,#notice{display:none}main{display:block}article{break-inside:avoid}}
+</style>
+<noscript><style>aside,header button{display:none}main{display:block}</style></noscript>
+<div class="mast">
+  <div class="cap">科研提示词手册 <span>离线版 · ${count} 条</span></div>
+  <h1>SCI Paper Skills</h1>
+  <p>先看任务，展开查看完整提示词。复制全文后替换【】中的内容。</p>
+</div>
+<main>
+  <aside>
+    <input id="query" type="search" placeholder="搜索标题、编号或正文" aria-label="搜索提示词">
+    <div class="meta"><output id="total" aria-live="polite">共 ${count} 条</output><button id="reset">重置</button></div>
+    <nav aria-label="按研究任务筛选">
+      <button data-group="all" aria-pressed="true">全部 <span>${count}</span></button>
+      ${tabs}
+    </nav>
+  </aside>
+  <div>
+    <p id="empty" hidden>没有匹配的提示词。试试其他关键词，或重置筛选。</p>
+    ${sections}
+  </div>
+</main>
+<div id="notice" role="status"></div>
+<script>
+const query = document.querySelector('#query');
+const tabs = [...document.querySelectorAll('nav button')];
+const sections = [...document.querySelectorAll('section')];
+const notice = document.querySelector('#notice');
+let selected = 'all', timer;
+function filter(changed = true) {
+  const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let total = 0;
+  for (const tab of tabs) tab.setAttribute('aria-pressed', tab.dataset.group === selected);
+  for (const section of sections) {
+    const title = section.querySelector('h2').textContent;
+    const active = selected === 'all' || selected === section.dataset.group;
+    let shown = 0;
+    for (const card of section.querySelectorAll('article')) {
+      const heading = card.querySelector('h3').textContent;
+      const body = card.querySelector('pre');
+      const fields = [...body.querySelectorAll('.field')];
+      const text = [title, heading, body.textContent, ...fields.map(field => field.dataset.name)].join(' ').toLowerCase();
+      card.hidden = !active || !terms.every(term => text.includes(term));
+      if (card.hidden) continue;
+      shown++;
+      const matches = [];
+      const hit = value => terms.some(term => value.toLowerCase().includes(term));
+      if (hit(title)) matches.push('分类');
+      if (hit(heading)) matches.push('标题');
+      for (const field of fields) {
+        const found = hit(field.dataset.name + ' ' + field.textContent);
+        field.classList.toggle('match', found);
+        if (found) matches.push(field.dataset.name);
+      }
+      if (!fields.length && hit(body.textContent)) matches.push('正文');
+      const hits = card.querySelector('.hits');
+      hits.hidden = !matches.length;
+      hits.textContent = matches.length ? '匹配于 ' + matches.join(' · ') : '';
+    }
+    section.hidden = !shown;
+    total += shown;
+  }
+  document.querySelector('#total').textContent = '共 ' + total + ' 条';
+  document.querySelector('#empty').hidden = total > 0;
+  const main = document.querySelector('main');
+  if (changed && main.getBoundingClientRect().top < -30) main.scrollIntoView();
+}
+query.addEventListener('input', filter);
+for (const tab of tabs) tab.onclick = () => {selected = tab.dataset.group; filter()};
+document.querySelector('#reset').onclick = () => {
+  query.value = ''; selected = 'all'; filter(); query.focus();
+};
+for (const button of document.querySelectorAll('article button')) {
+  button.onclick = async () => {
+    const card = button.closest('article'), body = card.querySelector('pre');
+    try {
+      await navigator.clipboard.writeText(body.textContent);
+      notice.textContent = '已复制 ' + card.id;
+    } catch {
+      card.querySelector('details').open = true;
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(body);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      notice.textContent = '已选中提示词，请手动复制';
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => notice.textContent = '', 2600);
+  };
+}
+function openCard(card) {
+  if (!card) return;
+  if (card.hidden) {
+    query.value = '';
+    selected = 'all';
+    filter(false);
+  }
+  card.querySelector('details').open = true;
+  card.scrollIntoView();
+}
+function openHash() {
+  const card = document.getElementById(location.hash.slice(1));
+  if (card && card.matches('article')) openCard(card);
+}
+for (const link of document.querySelectorAll('article a')) {
+  link.addEventListener('click', () => openCard(link.closest('article')));
+}
+window.addEventListener('hashchange', openHash);
+filter(false);
+openHash();
+</script>
+</html>
