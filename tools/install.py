@@ -23,6 +23,8 @@ def manifest(name):
     base = ROOT if combined else ROOT / "skills" / name
     files = {"SKILL.md": base / "SKILL.md", "agents/openai.yaml": base / "agents/openai.yaml",
              "LICENSE": ROOT / "LICENSE"}
+    if combined:
+        files["scripts/prompt.py"] = ROOT / "scripts/prompt.py"
     for module in (MODULES if combined else (name,)):
         folder = ROOT / "skills" / module
         prompts, guides = MODULES[module]

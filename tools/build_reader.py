@@ -5,39 +5,14 @@ import argparse
 from html import escape
 from pathlib import Path
 import re
+import sys
 from string import Template
 
 HERE = Path(__file__).resolve().parent
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(HERE.parent))
 
-
-def read_group(path):
-    lines = path.read_text(encoding="utf-8-sig").splitlines()
-    if not lines or not lines[0].startswith("# ") or not lines[0][2:].strip():
-        raise ValueError(f"{path.name}: expected a group title on line 1")
-    cards = []
-    pending = None
-    fence = None
-    for number, line in enumerate(lines, 1):
-        if fence:
-            if line.strip() == "```":
-                if fence == "text":
-                    body = "\n".join(lines[start:number - 1]).strip("\n")
-                    if not pending or not body.strip():
-                        raise ValueError(f"{path.name}:{start}: empty or unassigned prompt")
-                    cards.append((*pending, body))
-                    pending = None
-                fence = None
-        elif line.startswith("```"):
-            start, fence = number, line[3:].strip() or "plain"
-        elif line.startswith("## "):
-            match = re.fullmatch(r"##\s+([A-Za-z]+\d+)\s+(.+)", line.rstrip())
-            if pending or not match:
-                raise ValueError(f"{path.name}:{number}: expected ## R01 Title and a text block")
-            pending = match.groups()
-    if fence or pending or not cards:
-        raise ValueError(f"{path.name}: missing or incomplete prompt block")
-    return lines[0][2:].strip(), cards
-
+from scripts.prompt import read_group
 
 FIELDS = (
     "Role", "Context", "Task", "Input", "Constraints", "Execution Protocol",

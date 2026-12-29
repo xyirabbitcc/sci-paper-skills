@@ -1,5 +1,9 @@
 # Checking theoretical claims
 
+## Develop a conjecture from a pattern
+
+When no proposition is supplied, separate the observation from possible explanations. Derive a distinguishing prediction for each. For example, a small error over a finite range could reflect a higher order or a smaller leading coefficient. Check how the predictions differ as the parameter shrinks. State the candidate result with its domain and quantifiers, test limiting cases, and check whether an earlier result already implies it. Keep proof status and novelty separate.
+
 ## Trace the proof
 
 Outline the shortest proof of each central result. Mark the definitions, external theorems, assumptions actually used, key computations, and conclusion. Preserve the paper's equation numbers and identify the first step that does not follow. Verify the hypotheses of each external theorem, including any requirements on compactness, differentiability, or constraint qualifications.
@@ -14,7 +18,7 @@ Use the following questions selectively. Expand on checks that affect the conclu
 
 ## Evaluate counterexamples
 
-Copy all original assumptions first. Try low-dimensional, symmetric, single-branch, degenerate, interior, and boundary cases. Then let a family of instances vary with the limiting parameter. For each candidate, check every assumption, compute the actual outcome, and state where it conflicts with the claim. A case that violates an assumption can illustrate its role. A failed proof step alone establishes a proof gap. Use numerical searches to locate candidates and analytical arguments or rigorous bounds to settle the mathematical question.
+Write the original assumptions and negate the claim with its quantifiers. Try low-dimensional, symmetric, single-branch, degenerate, interior, and boundary cases. Vary the instance with the limiting parameter only if the quantifiers allow it. For each candidate, check every assumption, compute the actual outcome, and state where it conflicts with the claim. A case that violates an assumption can illustrate its role. A failed proof step alone establishes a proof gap. Use numerical searches to locate candidates and analytical arguments or rigorous bounds to settle the mathematical question.
 
 ## Example
 

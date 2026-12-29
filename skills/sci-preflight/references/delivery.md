@@ -21,7 +21,8 @@ The checker scans reachable UTF-8 source files, common labels, citation keys, an
 
 ## Review, edit, and verify shared work
 
-- For read-only requests, give findings and a plan. Before making authorized edits, record the current version and scope. When several copies exist, use the active manuscript the user identifies.
-- Make the smallest local changes that resolve the issue. Preserve existing tracked changes, collaborators' edits, labels, and citations. If the version changes before writing, reread and merge. Pause only the part affected by an unresolved conflict. Never overwrite collaborators' work with an old snapshot.
-- Read back the changes and inspect the diff. Recheck every affected theorem, passage, cross-reference, abstract claim, and supplement entry point. When compilation is safe, compare logs before and after the edits. Separate new issues from existing warnings and fix stale hard-coded equation or page numbers.
-- Report completed actions only when verified. Distinguish a draft, a local save, a remote update, tracked changes awaiting acceptance, a successful build, and visual inspection of the rendered pages. Provide a revised PDF only if requested.
+- Keep reviews and proposed edits read-only. For an approved revision, record the active target, version, tracking state and scope. Define how to verify each requested change.
+- Check the version again before writing. Reread and merge intervening edits. Pause only the part affected by an unresolved conflict. Preserve collaborators' changes, labels and citation keys. Flag any necessary fix outside the approved scope.
+- Reopen the same target after saving. Compare the saved text with the baseline and check every approved item. Without a readback, report the save as unverified. Distinguish a proposed patch, a local save, a remote save and tracked changes awaiting acceptance.
+- Recheck affected theorems, abstract claims, cross-references, hard-coded numbers and supplement entry points. When safe and authorized, compare build logs before and after the edits. Report build and visual checks separately. Provide a revised PDF only if requested.
+- For a revision audit, test each concern against the current manuscript before consulting the response letter. Use the baseline to distinguish new defects from existing ones. If the baseline is missing, report present defects without attributing them to the revision. Limit readiness judgments to the material inspected and flag missing evidence that could change the decision.

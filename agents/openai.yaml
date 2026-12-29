@@ -1,4 +1,4 @@
 interface:
   display_name: "SCI Paper Skills"
-  short_description: "Check research claims, review papers and prepare submissions"
-  default_prompt: "Use $sci-paper-skills to review my manuscript. Check each central claim against the evidence and prioritize issues that could change the conclusions."
+  short_description: "Test claims, revise scientific prose and audit submissions"
+  default_prompt: "Use $sci-paper-skills to find the claim a reviewer is most likely to challenge, show the evidence and suggest the smallest justified revision."

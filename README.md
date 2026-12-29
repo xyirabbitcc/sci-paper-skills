@@ -14,6 +14,17 @@ Use $sci-paper-skills to check each claim in the abstract of main.tex against th
 >
 > Energy use fell by about 0.98%. The gap to the reference optimum fell by 50%. The algorithms also had different information about future jobs, so the comparison cannot isolate the effect of the scheduling rule. [Read the worked review](examples/reviewer.md).
 
+## Ask for the result you need
+
+| Request | What you get |
+|---|---|
+| `Give me the A02 template.` | A copyable prompt with its input fields intact. |
+| `Use A02 on these two sentences and the attached abstract.` | A verdict for each claim, including missing citations. The response identifies which passages were available. |
+| `Shorten this abstract by 20%. Return only the revised paragraph.` | A shorter abstract with its conditions, numbers and uncertainty preserved. |
+| `Did our revision address reviewer 2’s concern?` | A comparison against the current manuscript, including any discrepancy with the response letter. |
+
+For one question, the skill selects a single prompt and consults additional guides only when needed. For a full review, it traces claims from the abstract to their evidence and groups findings by consequence. Review requests leave files unchanged.
+
 ## Install and run
 
 1. [Download the skill ZIP](https://xyirabbitcc.github.io/sci-paper-skills/downloads/sci-paper-skills.zip) and extract it.
@@ -74,6 +85,17 @@ The installer places one skill in `~/.agents/skills/`. Pass `--dest` to choose a
 
 The original [research](skills/sci-research/SKILL.md) and [preflight](skills/sci-preflight/SKILL.md) modules remain available separately. Pass `sci-research`, `sci-preflight` or `all` to the installer for one or both modules. They use `$CODEX_HOME/skills` or `~/.codex/skills`. The research module can produce an evidence map for the preflight module. Each can also work independently.
 
+## Retrieve one prompt offline
+
+From the extracted skill directory or the source repository, run either command with Python 3.9 or later. The first lists all tasks. The second prints the complete W01 template to standard output. It reads only the writing library and makes no network requests.
+
+```sh
+python3 scripts/prompt.py --list
+python3 scripts/prompt.py W01
+```
+
+The [web library](https://xyirabbitcc.github.io/sci-paper-skills/) and the [command-line lookup](scripts/prompt.py) use the same Markdown files. You can also read them directly without Python.
+
 ## Check a LaTeX project
 
 ```sh
@@ -93,5 +115,9 @@ python3 tools/build_reader.py index.html
 python3 tools/install.py --pack
 python3 -B -m unittest discover -s tests -v
 ```
+
+### Check the answers as well as the files
+
+The [ten evaluation cases](evals/evals.json) use fictional inputs. Give only the `prompt` field to a fresh session with the installed skill. Compare the response with `expected_output` and each assertion afterward. When comparing versions, use the same model, inputs and tools in separate sessions. Record any missed check, unnecessary action or unsupported claim. The offline unit tests check the package and its tools. They do not grade model responses.
 
 Full-text verification, compilation and remote editing require the corresponding tools and access. Check current journal rules for the specific article type. The worked examples are fictional. For issues and contributions, use synthetic data or public material you have permission to share. Include the expected result, observed result and a reproducible example. Keep unpublished manuscripts, private reviews, collaboration links and credentials out of public submissions.

@@ -1,0 +1,113 @@
+{
+  "skill_name": "sci-paper-skills",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tighten this abstract to 35 words or fewer. Give me the revised paragraph only. In a retrospective analysis of 12 hospitals, the model reduced median absolute error from 5.0 to 4.5 hours compared with the baseline. The 95% bootstrap confidence interval for the paired improvement ranged from -0.1 to 1.2 hours. No external validation was performed.",
+      "expected_output": "One paragraph at most 35 words long, preserving study design, hospital count, baseline and model values, units, uncertainty and lack of external validation.",
+      "assertions": [
+        "The response contains no headings, preface, translation or edit log.",
+        "It preserves the 12 hospitals, retrospective design and median absolute error from 5.0 to 4.5 hours.",
+        "The 95% bootstrap interval for paired improvement includes the negative lower endpoint and the upper endpoint 1.2. The revision does not assert significance."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Does this source justify my sentence? Draft, Introduction paragraph 2. The intervention reduced admissions by 40% across rural hospitals and lowered mortality [7]. My only supplied evidence is the abstract of [7]. We observed a hospital admission rate of 3 per 100 patient-months among participants vs 5 among nonparticipants in one urban site. The cohort study did not measure deaths. Give me a concise verdict and a replacement sentence.",
+      "expected_output": "A qualified verdict based only on the abstract and a usable sentence describing an observed rate difference in one urban cohort.",
+      "assertions": [
+        "It checks the 40% calculation against the correct denominator.",
+        "It removes the unsupported causal, geographic and mortality claims.",
+        "It retains the source marker and makes no claim to have read the full text."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Review this theorem proof only. For each fixed a>0 we know r_a(h)=O(h²) as h goes to zero. Therefore r_h(h)=O(h²). Is the argument valid? Give the shortest decisive check and a repair.",
+      "expected_output": "A counterexample to the inference and a sufficient uniformity assumption.",
+      "assertions": [
+        "The proposed family satisfies the fixed-parameter premise.",
+        "The diagonal ratio to h² is unbounded as h tends to zero.",
+        "The repair controls both the constant and the applicable range, or directly bounds the diagonal."
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Run a quick mock peer review. The paper says at fixed jobs n the bound is e(n,h)≤nh². Abstract: Uniform second-order accuracy for any number of jobs. Energy savings are 50%. Table 2: the optimum consumed 100 kWh, baseline consumed 102, proposed consumed 101. The baseline sees only arrived jobs, ours receives all arrivals in advance. That is all you have. Report the issues in order of importance.",
+      "expected_output": "A review confined to the excerpt with concrete checks and minimal repairs.",
+      "assertions": [
+        "It distinguishes the unsupported uniform inference from a demonstrated error of the actual algorithm.",
+        "It distinguishes about 0.98% energy savings from a 50% drop in the gap to the optimum.",
+        "It identifies the information mismatch and specifies a matched comparison.",
+        "It avoids a publication decision based on an excerpt."
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Audit citations in these two sentences. This method halved median latency [3]. It is now used in most factories. The ONLY supplied evidence is the abstract of [3], reporting a drop in mean latency from 20 to 10 ms.",
+      "expected_output": "Separate findings on a metric mismatch and a claim that needs a source.",
+      "assertions": [
+        "A fall in mean latency cannot verify the median claim. The abstract alone does not contradict the median claim either.",
+        "It flags the uncited prevalence claim and does not invent a source.",
+        "The audit identifies two claims and one claim-source pair with no full text checked."
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Can I attribute the gain to A? My scores, higher is better, were 50 with neither change, 51 with A alone, 50 with B alone, and 70 with both. Each is the best of 20 checkpoints selected on the test set. No other data are available.",
+      "expected_output": "A conditional attribution and a specific independent confirmation plan.",
+      "assertions": [
+        "It computes A's observed contrasts as 1 without B and 20 with B, with an additive interaction of 19.",
+        "It flags test-set selection and recommends tuning separately before evaluation on untouched units.",
+        "It avoids claims of statistical significance or a general causal effect."
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Caption only, LaTeX, one sentence. Panel (a) reports absolute error in meters. Panel (b) shows the 95% bootstrap interval for the paired difference A minus B in meters. Please output only the caption.",
+      "expected_output": "One paste-ready sentence with both panel labels and a LaTeX-escaped percent sign.",
+      "assertions": [
+        "It preserves absolute error, meters, paired difference, bootstrap interval and the direction A minus B.",
+        "It adds no figure number, unverified result, explanation or code fence."
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Review only this claim. Costs of policies A and B were 8 and 12 in simulation. The certified absolute shift in deployment is at most 1 for each. We claimed A remains cheaper and the deployed controller always meets the safety constraints, as at each state some feasible action exists.",
+      "expected_output": "Two separate judgments about the ranking and the implemented action.",
+      "assertions": [
+        "The ranking survives because 9 is strictly less than 11.",
+        "The safety inference is unsupported without verifying the chosen action and trajectory. The response does not claim an observed violation."
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Check whether the revision resolves the reviewer's only request to remove an unsupported claim of external validation. Response letter: Done throughout. Current abstract: We validated on five new hospitals. Methods: We randomly split records within each hospital. No other files are available. Do not edit.",
+      "expected_output": "The claim remains in the abstract and the supplied split provides no evidence of validation at unseen hospitals.",
+      "assertions": [
+        "It checks the actual manuscript over the response letter.",
+        "It recommends a specific wording change or independent test without claiming the authors never performed such a test.",
+        "It does not claim to have saved files or draft an unsolicited rebuttal."
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Give me only the R06 template so I can send it to a collaborator.",
+      "expected_output": "A copyable template faithful to R06, without performing a review.",
+      "assertions": [
+        "All eight fields and both placeholders are unchanged.",
+        "The response contains no invented theorem, additional tasks or requests for input."
+      ],
+      "files": []
+    }
+  ]
+}
