@@ -5,7 +5,7 @@
 ## 输入
 
 ```text
-用 $sci-preflight 只读审查下面的摘要、命题和实验。指出最可能改变结论的问题，给一个可手算的检验和保守的英文替换句。
+用 $sci-paper-skills 只读审查下面的摘要、命题和实验。指出最可能改变结论的问题，给一个可手算的检验和保守的英文替换句。
 
 Abstract. Our scheduling algorithm cuts energy use by 50% and guarantees uniform second-order accuracy for any number of jobs.
 Claim 1. For each fixed number n of jobs, the approximation error satisfies e(n,h) ≤ n h², where h is the scheduling interval in seconds.

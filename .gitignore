@@ -9,6 +9,7 @@ __pycache__/
 *.aux
 *.synctex.gz
 *.zip
+!downloads/sci-paper-skills.zip
 private/
 local/
 dist/

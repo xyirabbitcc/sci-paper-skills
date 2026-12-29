@@ -79,7 +79,7 @@ class ToolkitTest(unittest.TestCase):
     def test_install_and_preserve_existing_copy(self):
         with TemporaryDirectory() as tmp:
             dest = Path(tmp) / "space in path"
-            cmd = [sys.executable, str(ROOT/"tools/install.py"), "--dest", str(dest)]
+            cmd = [sys.executable, str(ROOT/"tools/install.py"), "all", "--dest", str(dest)]
             subprocess.run(cmd+["--dry-run"], check=True, capture_output=True)
             self.assertFalse(dest.exists())
             subprocess.run(cmd, check=True, capture_output=True)

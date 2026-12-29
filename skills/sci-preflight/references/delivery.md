@@ -9,7 +9,7 @@
 
 ## 可选的只读 LaTeX 预检
 
-从本 Skill 目录执行，Python 3.9+，仅标准库。
+从包含本指南的 references 目录的上一级目录执行，Python 3.9+，仅标准库。
 
 ```sh
 python3 scripts/tex_audit.py /path/to/paper/main.tex --json

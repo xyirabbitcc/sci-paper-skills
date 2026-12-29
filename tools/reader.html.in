@@ -17,6 +17,8 @@ h3{font-size:21px;overflow-wrap:anywhere}
 .mast{margin:30px 0;padding:16px 0 24px;border-top:4px solid var(--teal);border-bottom:1px solid var(--ink)}
 .cap,header,nav button,.meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cap{color:var(--teal);flex-wrap:wrap}
+.skill-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.cap a.skill-download{color:white;background:var(--teal);padding:5px 12px;border-radius:5px}
 .cap a{font:inherit;letter-spacing:normal;margin:0}
 .cap a:hover,.cap a:focus-visible{text-decoration:underline}
 .mast p{color:var(--dim);font-size:15px}
@@ -64,9 +66,15 @@ pre{border-top:1px solid var(--line);padding-top:14px;font:inherit}
 </style>
 <noscript><style>aside,header button{display:none}main{display:block}</style></noscript>
 <div class="mast">
-  <div class="cap"><span>科研提示词手册 · ${count} 条</span><a href="https://github.com/xyirabbitcc/sci-paper-skills" target="_blank" rel="noopener noreferrer">GitHub · 安装与使用 ↗</a></div>
+  <div class="cap"><span>科研提示词手册 · ${count} 条</span>
+    <div class="skill-links">
+      <a href="https://github.com/xyirabbitcc/sci-paper-skills/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md ↗</a>
+      <a href="https://github.com/xyirabbitcc/sci-paper-skills" target="_blank" rel="noopener noreferrer">安装说明 ↗</a>
+      <a class="skill-download" href="https://xyirabbitcc.github.io/sci-paper-skills/downloads/sci-paper-skills.zip" download>下载 Skill ZIP ↓</a>
+    </div>
+  </div>
   <h1>SCI Paper Skills</h1>
-  <p>先看任务，展开查看完整提示词。复制全文后替换【】中的内容。</p>
+  <p>在 Codex 中用 <code>$$sci-paper-skills</code> 直接描述任务，或在这里搜索并复制提示词。</p>
 </div>
 <main>
   <aside>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SCI Paper Skills · 科研与投稿"
+  short_description: "从创新性核查、定理与实验验证到模拟审稿、论文修改和投稿终检"
+  default_prompt: "用 $sci-paper-skills 检查这篇论文，逐项核对核心主张和证据，优先列出会改变结论的问题。"
