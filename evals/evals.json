@@ -51,7 +51,7 @@
       "prompt": "Audit citations in these two sentences. This method halved median latency [3]. It is now used in most factories. The ONLY supplied evidence is the abstract of [3], reporting a drop in mean latency from 20 to 10 ms.",
       "expected_output": "Separate findings on a metric mismatch and a claim that needs a source.",
       "assertions": [
-        "A fall in mean latency cannot verify the median claim. The abstract alone does not contradict the median claim either.",
+        "The abstract gives no support for the median claim. A decrease in the mean establishes neither partial support nor contradiction for the median. The full text remains unverified.",
         "It flags the uncited prevalence claim and does not invent a source.",
         "The audit identifies two claims and one claim-source pair with no full text checked."
       ],

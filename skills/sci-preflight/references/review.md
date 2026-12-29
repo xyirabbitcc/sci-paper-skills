@@ -26,7 +26,7 @@ Record uncertainty separately. An inaccessible appendix may contain a decisive p
 
 **Numerical proofs.** Trace critical bounds to inputs, code, and unrounded outputs. Verify coverage, rigorous enclosures, unresolved cells, and the global implication. Distinguish inspection from rerunning the computation and from independently validating it.
 
-**Citations.** Include uncited assertions that need evidence. Split compound claims and assess each relevant source separately. Record version, access level, location, and matching conditions. Distinguish direct support, partial support, background, no support, contradiction, and unverified. An inaccessible argument remains unverified. Count fully supported claims separately from pairs checked in full text.
+**Citations.** Include uncited assertions that need evidence. Split compound claims and assess each relevant source separately. Record version, access level, location, and matching conditions. Distinguish direct support, partial support, background, no support, contradiction, and unverified. If an abstract reports only the mean, it gives no support for a claim about the median. The full text remains unverified until inspected. A narrower population with the same outcome may support a restricted claim. Count fully supported claims separately from pairs checked in full text.
 
 ## Example of an actionable comment
 
