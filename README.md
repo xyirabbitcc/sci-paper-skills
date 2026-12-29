@@ -1,25 +1,33 @@
-# SCI Paper Skills
+# SCI Paper Skills · SCI 论文写作与投稿前自查
+
+[English](README.en.md) · [32 条科研提示词](prompts/) · [下载工具包](https://github.com/xyirabbitcc/sci-paper-skills/archive/refs/heads/main.zip) · [MIT](LICENSE)
 
 **投稿前，先找出论文里最容易被审稿人追问的那句话。**
 
-两套可独立安装的科研 Skill、32 条中文提示词、一份离线手册和一个只读 LaTeX 检查器。适合理论、控制、工程与实证研究。示例采用虚构材料。
+用两套 Codex Skills 做研究设计和模拟审稿，或直接复制 32 条中文提示词，用于创新性评估、文献核查、论文写作和 LaTeX 终检。适合理论、控制、工程与实证研究。示例均为虚构。
 
-[离线手册](index.html) · [模拟审稿示例](examples/reviewer.md) · [研究设计示例](examples/study.md) · [English](README.en.md) · [MIT](LICENSE)
+Two Codex skills and 32 Chinese prompts for academic writing, mock peer review and citation verification.
 
-> 同一台机器的总能耗从 102 降到 101 kWh，参考最优值为 100 kWh。“节能 50%”成立吗？
+## 从你最担心的问题开始
+
+| 我想知道 | 打开提示词 |
+|---|---|
+| 最接近的论文已经解决了我的问题吗？ | [R03 核查创新性](prompts/01-research.md#r03-优先寻找能推翻创新性的文献) |
+| 引用的原文真的支持这句话吗？ | [A02 逐句核验引用](prompts/02-review.md#a02-逐句核验引用的支持力度) |
+| 摘要里的结论比实验或定理更强吗？ | [A03 对照全文主张](prompts/02-review.md#a03-核查主张在各章有没有变强) |
+| 定理有没有满足全部假设的反例？ | [R06 检验反例](prompts/01-research.md#r06-寻找满足原假设的最小反例) |
+| 压缩摘要时怎样保留关键假设和数值？ | [W01 精简英文摘要](prompts/03-writing.md#w01-重写摘要并做信息守恒检查) |
+| 公式、图表和交叉引用还存在哪些问题？ | [S02 检查 LaTeX 与排版](prompts/04-submission.md#s02-latex公式与渲染终检) |
+
+> **模拟审稿示例**　总能耗从 102 降到 101 kWh，参考最优值为 100 kWh，能写“节能 50%”吗？
 >
-> 总能耗降了约 0.98%。减半的是与参考最优值的差。若两种算法拥有不同的未来信息，连这一差异也不能直接归因于算法本身。[查看完整复核](examples/reviewer.md)
+> 实际节能约 0.98%。减半的是与参考最优值的差。两种算法获得的未来信息也不同，需先对齐比较条件，才能判断改进来自哪里。[查看完整审稿示例](examples/reviewer.md) · [试做研究设计](examples/study.md)
 
 ## 三种用法
 
-**直接复制。** 从下表打开 Markdown，复制想用的代码块，替换【括号内的材料】。无需安装，适合网页对话。若模型无法读取附件或检索文献，要求它列出尚未核实的项目。
+**直接复制。** 打开上表中的提示词，复制代码块并替换【括号内的材料】。无需安装，适合网页对话。若模型无法读取附件或检索文献，要求它列出尚未核实的项目。
 
-| 任务 | 入口 | 最适合回答的问题 |
-|---|---|---|
-| 选题与证据 | [R01–R08](prompts/01-research.md) | 最接近的研究是否已经解决了这个问题？ |
-| 严苛审稿 | [A01–A08](prompts/02-review.md) | 是结论错误、证明有缺口，还是论述过强？ |
-| 写作与呈现 | [W01–W08](prompts/03-writing.md) | 哪些内容能精简，哪些条件删了就会改变结论？ |
-| 投稿与复核 | [S01–S08](prompts/04-submission.md) | 论文、补充、代码和提交版本是否一致？ |
+[选题与证据 R01–R08](prompts/01-research.md) · [模拟审稿 A01–A08](prompts/02-review.md) · [写作与呈现 W01–W08](prompts/03-writing.md) · [投稿与复核 S01–S08](prompts/04-submission.md)
 
 **离线查找。** 下载 [index.html](index.html) 后用浏览器打开，可按编号或关键词查找和复制。页面独立运行，不读取论文，不向服务器发送内容。将提示词贴入其它服务后，请遵守相应的保密和数据使用约定。
 

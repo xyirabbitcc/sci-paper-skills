@@ -1,8 +1,27 @@
 # SCI Paper Skills
 
-[中文手册](README.md) · [MIT License](LICENSE)
+[中文手册](README.md) · [Browse 32 prompts](prompts/) · [Download ZIP](https://github.com/xyirabbitcc/sci-paper-skills/archive/refs/heads/main.zip) · [MIT License](LICENSE)
 
-Two independent research skills, 32 Chinese prompts, an offline prompt reader and a read-only LaTeX checker. The materials focus on matching claims to evidence in theory, engineering and empirical studies. The prompts and reference guides are written in Chinese. Ask for a response in your preferred language.
+**Which sentence in your manuscript would a reviewer challenge first?**
+
+Use two Codex skills for research design and mock peer review, or copy any of the 32 Chinese prompts for academic writing, citation verification and pre-submission checks. The toolkit includes an offline prompt reader and a read-only LaTeX checker. You can request feedback in English.
+
+## Start with one question
+
+| Question | Prompt |
+|---|---|
+| Does prior work already establish my main result? | [R03 Check novelty](prompts/01-research.md#r03-优先寻找能推翻创新性的文献) |
+| Does the cited paper support this sentence? | [A02 Verify citations](prompts/02-review.md#a02-逐句核验引用的支持力度) |
+| Does the abstract claim more than the evidence supports? | [A03 Compare claims across sections](prompts/02-review.md#a03-核查主张在各章有没有变强) |
+| Can a counterexample satisfy every assumption? | [R06 Test a theorem](prompts/01-research.md#r06-寻找满足原假设的最小反例) |
+| Can I shorten the abstract while preserving assumptions and numbers? | [W01 Edit the abstract](prompts/03-writing.md#w01-重写摘要并做信息守恒检查) |
+| Are the equations, figures and cross-references ready to submit? | [S02 Review LaTeX and layout](prompts/04-submission.md#s02-latex公式与渲染终检) |
+
+> **Example review** Energy use fell from 102 to 101 kWh against a reference optimum of 100 kWh. Can the abstract claim 50% energy savings?
+>
+> Energy use fell by about 0.98%. The gap to the reference optimum fell by 50%. The algorithms also had different information about future jobs, so a fair comparison requires matching what each algorithm knew. [See the worked example in Chinese](examples/reviewer.md).
+
+## Choose a skill
 
 | Start with | Use it to |
 |---|---|
